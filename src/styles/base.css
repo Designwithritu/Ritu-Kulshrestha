@@ -1,0 +1,42 @@
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-size: 18px;
+    line-height: 1.75rem;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+  h1, h2, h3 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  /* Highlighter: the pointer is a pastel pink marker and selected text looks marked up with it */
+  ::selection { background: rgb(128 210 204 / 0.6); color: var(--color-ink); }
+  ::-moz-selection { background: rgb(128 210 204 / 0.6); color: var(--color-ink); }
+  @media (pointer: fine) {
+    /* Normal arrow by default; the pen shows while drawing (see Highlighter) */
+    html.marking, html.marking * { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2740%27%20height%3D%2740%27%20viewBox%3D%270%200%2040%2040%27%3E%3Cg%20transform%3D%27rotate(45%2020%2020)%27%20stroke%3D%27%2300736b%27%20stroke-width%3D%27.9%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%2714%27%20y%3D%271%27%20width%3D%2712%27%20height%3D%2725%27%20rx%3D%275.5%27%20fill%3D%27%23bfe9e6%27%2F%3E%3Crect%20x%3D%2714%27%20y%3D%271%27%20width%3D%2712%27%20height%3D%278%27%20rx%3D%275.5%27%20fill%3D%27%2380d2cc%27%2F%3E%3Cpolygon%20points%3D%2713.5%2C25%2026.5%2C25%2023.5%2C31.5%2016.5%2C31.5%27%20fill%3D%27%2380d2cc%27%2F%3E%3Cpolygon%20points%3D%2716.5%2C31.5%2023.5%2C31.5%2022.2%2C37%2016%2C35%27%20fill%3D%27%2300a59a%27%2F%3E%3C%2Fg%3E%3Crect%20x%3D%271%27%20y%3D%271%27%20width%3D%270%27%20height%3D%270%27%2F%3E%3C%2Fsvg%3E") 8 31, text !important; }
+    a, button, summary, select, label, [role='button'], .btn, .chip, .icon-btn { cursor: pointer; }
+  }
+  [id] { scroll-margin-top: 6rem; }
+}
+
+@utility container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1440px;
+  padding-inline: 1.25rem;
+  @media (width >= 40rem) { padding-inline: 2rem; }
+  /* 100px side margins on desktop */
+  @media (width >= 64rem) { padding-inline: 100px; }
+}

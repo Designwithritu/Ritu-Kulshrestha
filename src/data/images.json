@@ -1,0 +1,344 @@
+{
+  "bidsquare/02-card": {
+    "width": 931,
+    "height": 522,
+    "src": "/img/bidsquare/02-card-931.webp",
+    "srcset": "/img/bidsquare/02-card-480.webp 480w, /img/bidsquare/02-card-931.webp 931w"
+  },
+  "bidsquare/03-cover": {
+    "width": 1400,
+    "height": 600,
+    "src": "/img/bidsquare/03-cover-960.webp",
+    "srcset": "/img/bidsquare/03-cover-480.webp 480w, /img/bidsquare/03-cover-960.webp 960w, /img/bidsquare/03-cover-1400.webp 1400w"
+  },
+  "ecom-suite/00-card": {
+    "width": 896,
+    "height": 1152,
+    "src": "/img/ecom-suite/00-card-896.webp",
+    "srcset": "/img/ecom-suite/00-card-480.webp 480w, /img/ecom-suite/00-card-896.webp 896w"
+  },
+  "ecom-suite/01-welcome": {
+    "width": 4096,
+    "height": 2560,
+    "src": "/img/ecom-suite/01-welcome-960.webp",
+    "srcset": "/img/ecom-suite/01-welcome-480.webp 480w, /img/ecom-suite/01-welcome-960.webp 960w, /img/ecom-suite/01-welcome-1600.webp 1600w, /img/ecom-suite/01-welcome-2400.webp 2400w"
+  },
+  "ecom-suite/02-dashboard": {
+    "width": 4096,
+    "height": 2560,
+    "src": "/img/ecom-suite/02-dashboard-960.webp",
+    "srcset": "/img/ecom-suite/02-dashboard-480.webp 480w, /img/ecom-suite/02-dashboard-960.webp 960w, /img/ecom-suite/02-dashboard-1600.webp 1600w, /img/ecom-suite/02-dashboard-2400.webp 2400w"
+  },
+  "ecom-suite/03-dashboard-v2": {
+    "width": 4096,
+    "height": 2560,
+    "src": "/img/ecom-suite/03-dashboard-v2-960.webp",
+    "srcset": "/img/ecom-suite/03-dashboard-v2-480.webp 480w, /img/ecom-suite/03-dashboard-v2-960.webp 960w, /img/ecom-suite/03-dashboard-v2-1600.webp 1600w, /img/ecom-suite/03-dashboard-v2-2400.webp 2400w"
+  },
+  "ecom-suite/04-kpi-home": {
+    "width": 4096,
+    "height": 2560,
+    "src": "/img/ecom-suite/04-kpi-home-960.webp",
+    "srcset": "/img/ecom-suite/04-kpi-home-480.webp 480w, /img/ecom-suite/04-kpi-home-960.webp 960w, /img/ecom-suite/04-kpi-home-1600.webp 1600w, /img/ecom-suite/04-kpi-home-2400.webp 2400w"
+  },
+  "ecom-suite/05-home-unlinked": {
+    "width": 4096,
+    "height": 2560,
+    "src": "/img/ecom-suite/05-home-unlinked-960.webp",
+    "srcset": "/img/ecom-suite/05-home-unlinked-480.webp 480w, /img/ecom-suite/05-home-unlinked-960.webp 960w, /img/ecom-suite/05-home-unlinked-1600.webp 1600w, /img/ecom-suite/05-home-unlinked-2400.webp 2400w"
+  },
+  "ecom-suite/06-notifications": {
+    "width": 4096,
+    "height": 2560,
+    "src": "/img/ecom-suite/06-notifications-960.webp",
+    "srcset": "/img/ecom-suite/06-notifications-480.webp 480w, /img/ecom-suite/06-notifications-960.webp 960w, /img/ecom-suite/06-notifications-1600.webp 1600w, /img/ecom-suite/06-notifications-2400.webp 2400w"
+  },
+  "ecom-suite/07-users": {
+    "width": 4096,
+    "height": 2560,
+    "src": "/img/ecom-suite/07-users-960.webp",
+    "srcset": "/img/ecom-suite/07-users-480.webp 480w, /img/ecom-suite/07-users-960.webp 960w, /img/ecom-suite/07-users-1600.webp 1600w, /img/ecom-suite/07-users-2400.webp 2400w"
+  },
+  "ecom-suite/08-inventory": {
+    "width": 4096,
+    "height": 2049,
+    "src": "/img/ecom-suite/08-inventory-960.webp",
+    "srcset": "/img/ecom-suite/08-inventory-480.webp 480w, /img/ecom-suite/08-inventory-960.webp 960w, /img/ecom-suite/08-inventory-1600.webp 1600w, /img/ecom-suite/08-inventory-2400.webp 2400w"
+  },
+  "ecom-suite/09-company-profile": {
+    "width": 2276,
+    "height": 1400,
+    "src": "/img/ecom-suite/09-company-profile-960.webp",
+    "srcset": "/img/ecom-suite/09-company-profile-480.webp 480w, /img/ecom-suite/09-company-profile-960.webp 960w, /img/ecom-suite/09-company-profile-1600.webp 1600w, /img/ecom-suite/09-company-profile-2276.webp 2276w"
+  },
+  "ecom-suite/10-add-user": {
+    "width": 2704,
+    "height": 3000,
+    "src": "/img/ecom-suite/10-add-user-960.webp",
+    "srcset": "/img/ecom-suite/10-add-user-480.webp 480w, /img/ecom-suite/10-add-user-960.webp 960w, /img/ecom-suite/10-add-user-1600.webp 1600w, /img/ecom-suite/10-add-user-2400.webp 2400w"
+  },
+  "ecom-suite/11-delete-user": {
+    "width": 2336,
+    "height": 944,
+    "src": "/img/ecom-suite/11-delete-user-960.webp",
+    "srcset": "/img/ecom-suite/11-delete-user-480.webp 480w, /img/ecom-suite/11-delete-user-960.webp 960w, /img/ecom-suite/11-delete-user-1600.webp 1600w, /img/ecom-suite/11-delete-user-2336.webp 2336w"
+  },
+  "ecom-suite/12-modal-iterations": {
+    "width": 4096,
+    "height": 3523,
+    "src": "/img/ecom-suite/12-modal-iterations-960.webp",
+    "srcset": "/img/ecom-suite/12-modal-iterations-480.webp 480w, /img/ecom-suite/12-modal-iterations-960.webp 960w, /img/ecom-suite/12-modal-iterations-1600.webp 1600w, /img/ecom-suite/12-modal-iterations-2400.webp 2400w"
+  },
+  "ecom-suite/13-colours": {
+    "width": 896,
+    "height": 200,
+    "src": "/img/ecom-suite/13-colours-896.webp",
+    "srcset": "/img/ecom-suite/13-colours-480.webp 480w, /img/ecom-suite/13-colours-896.webp 896w"
+  },
+  "ecom-suite/14-cover": {
+    "width": 1440,
+    "height": 1019,
+    "src": "/img/ecom-suite/14-cover-960.webp",
+    "srcset": "/img/ecom-suite/14-cover-480.webp 480w, /img/ecom-suite/14-cover-960.webp 960w, /img/ecom-suite/14-cover-1440.webp 1440w"
+  },
+  "ai-learning-platform/00-card": {
+    "width": 1616,
+    "height": 800,
+    "src": "/img/ai-learning-platform/00-card-960.webp",
+    "srcset": "/img/ai-learning-platform/00-card-480.webp 480w, /img/ai-learning-platform/00-card-960.webp 960w, /img/ai-learning-platform/00-card-1600.webp 1600w"
+  },
+  "martina/00-card": {
+    "width": 533,
+    "height": 800,
+    "src": "/img/martina/00-card-533.webp",
+    "srcset": "/img/martina/00-card-480.webp 480w, /img/martina/00-card-533.webp 533w"
+  },
+  "martina/01-full-page": {
+    "width": 1898,
+    "height": 2918,
+    "src": "/img/martina/01-full-page-960.webp",
+    "srcset": "/img/martina/01-full-page-480.webp 480w, /img/martina/01-full-page-960.webp 960w, /img/martina/01-full-page-1600.webp 1600w, /img/martina/01-full-page-1898.webp 1898w"
+  },
+  "martina/02-shop": {
+    "width": 1898,
+    "height": 1232,
+    "src": "/img/martina/02-shop-960.webp",
+    "srcset": "/img/martina/02-shop-480.webp 480w, /img/martina/02-shop-960.webp 960w, /img/martina/02-shop-1600.webp 1600w, /img/martina/02-shop-1898.webp 1898w"
+  },
+  "martina/03-product": {
+    "width": 1898,
+    "height": 1232,
+    "src": "/img/martina/03-product-960.webp",
+    "srcset": "/img/martina/03-product-480.webp 480w, /img/martina/03-product-960.webp 960w, /img/martina/03-product-1600.webp 1600w, /img/martina/03-product-1898.webp 1898w"
+  },
+  "martina/04-about": {
+    "width": 1575,
+    "height": 923,
+    "src": "/img/martina/04-about-960.webp",
+    "srcset": "/img/martina/04-about-480.webp 480w, /img/martina/04-about-960.webp 960w, /img/martina/04-about-1575.webp 1575w"
+  },
+  "martina/05-press": {
+    "width": 1575,
+    "height": 923,
+    "src": "/img/martina/05-press-960.webp",
+    "srcset": "/img/martina/05-press-480.webp 480w, /img/martina/05-press-960.webp 960w, /img/martina/05-press-1575.webp 1575w"
+  },
+  "martina/06-process": {
+    "width": 1575,
+    "height": 923,
+    "src": "/img/martina/06-process-960.webp",
+    "srcset": "/img/martina/06-process-480.webp 480w, /img/martina/06-process-960.webp 960w, /img/martina/06-process-1575.webp 1575w"
+  },
+  "services/audit": {
+    "width": 4000,
+    "height": 6000,
+    "src": "/img/services/audit-960.webp",
+    "srcset": "/img/services/audit-480.webp 480w, /img/services/audit-960.webp 960w, /img/services/audit-1600.webp 1600w, /img/services/audit-2400.webp 2400w"
+  },
+  "services/partner": {
+    "width": 4193,
+    "height": 2785,
+    "src": "/img/services/partner-960.webp",
+    "srcset": "/img/services/partner-480.webp 480w, /img/services/partner-960.webp 960w, /img/services/partner-1600.webp 1600w, /img/services/partner-2400.webp 2400w"
+  },
+  "services/sprint": {
+    "width": 4032,
+    "height": 2268,
+    "src": "/img/services/sprint-960.webp",
+    "srcset": "/img/services/sprint-480.webp 480w, /img/services/sprint-960.webp 960w, /img/services/sprint-1600.webp 1600w, /img/services/sprint-2400.webp 2400w"
+  },
+  "services/store": {
+    "width": 5320,
+    "height": 3073,
+    "src": "/img/services/store-960.webp",
+    "srcset": "/img/services/store-480.webp 480w, /img/services/store-960.webp 960w, /img/services/store-1600.webp 1600w, /img/services/store-2400.webp 2400w"
+  },
+  "site/logo": {
+    "width": 1024,
+    "height": 1024,
+    "src": "/img/site/logo-960.webp",
+    "srcset": "/img/site/logo-480.webp 480w, /img/site/logo-960.webp 960w, /img/site/logo-1024.webp 1024w"
+  },
+  "site/ritu": {
+    "width": 1024,
+    "height": 1024,
+    "src": "/img/site/ritu-960.webp",
+    "srcset": "/img/site/ritu-480.webp 480w, /img/site/ritu-960.webp 960w, /img/site/ritu-1024.webp 1024w"
+  },
+  "third-shift/00-card": {
+    "width": 1184,
+    "height": 864,
+    "src": "/img/third-shift/00-card-960.webp",
+    "srcset": "/img/third-shift/00-card-480.webp 480w, /img/third-shift/00-card-960.webp 960w, /img/third-shift/00-card-1184.webp 1184w"
+  },
+  "third-shift/01-cover": {
+    "width": 2800,
+    "height": 2080,
+    "src": "/img/third-shift/01-cover-960.webp",
+    "srcset": "/img/third-shift/01-cover-480.webp 480w, /img/third-shift/01-cover-960.webp 960w, /img/third-shift/01-cover-1600.webp 1600w, /img/third-shift/01-cover-2400.webp 2400w"
+  },
+  "third-shift/02-idea": {
+    "width": 2800,
+    "height": 1838,
+    "src": "/img/third-shift/02-idea-960.webp",
+    "srcset": "/img/third-shift/02-idea-480.webp 480w, /img/third-shift/02-idea-960.webp 960w, /img/third-shift/02-idea-1600.webp 1600w, /img/third-shift/02-idea-2400.webp 2400w"
+  },
+  "third-shift/03-homepage": {
+    "width": 2800,
+    "height": 5782,
+    "src": "/img/third-shift/03-homepage-960.webp",
+    "srcset": "/img/third-shift/03-homepage-480.webp 480w, /img/third-shift/03-homepage-960.webp 960w, /img/third-shift/03-homepage-1600.webp 1600w, /img/third-shift/03-homepage-2400.webp 2400w"
+  },
+  "third-shift/04-product-page": {
+    "width": 2800,
+    "height": 2560,
+    "src": "/img/third-shift/04-product-page-960.webp",
+    "srcset": "/img/third-shift/04-product-page-480.webp 480w, /img/third-shift/04-product-page-960.webp 960w, /img/third-shift/04-product-page-1600.webp 1600w, /img/third-shift/04-product-page-2400.webp 2400w"
+  },
+  "third-shift/05-buyer-questions": {
+    "width": 2800,
+    "height": 3170,
+    "src": "/img/third-shift/05-buyer-questions-960.webp",
+    "srcset": "/img/third-shift/05-buyer-questions-480.webp 480w, /img/third-shift/05-buyer-questions-960.webp 960w, /img/third-shift/05-buyer-questions-1600.webp 1600w, /img/third-shift/05-buyer-questions-2400.webp 2400w"
+  },
+  "third-shift/06-visual-language": {
+    "width": 2800,
+    "height": 2528,
+    "src": "/img/third-shift/06-visual-language-960.webp",
+    "srcset": "/img/third-shift/06-visual-language-480.webp 480w, /img/third-shift/06-visual-language-960.webp 960w, /img/third-shift/06-visual-language-1600.webp 1600w, /img/third-shift/06-visual-language-2400.webp 2400w"
+  },
+  "third-shift/07-shipped": {
+    "width": 2800,
+    "height": 1800,
+    "src": "/img/third-shift/07-shipped-960.webp",
+    "srcset": "/img/third-shift/07-shipped-480.webp 480w, /img/third-shift/07-shipped-960.webp 960w, /img/third-shift/07-shipped-1600.webp 1600w, /img/third-shift/07-shipped-2400.webp 2400w"
+  },
+  "visual-design/01-ranthambore": {
+    "width": 3277,
+    "height": 4096,
+    "src": "/img/visual-design/01-ranthambore-960.webp",
+    "srcset": "/img/visual-design/01-ranthambore-480.webp 480w, /img/visual-design/01-ranthambore-960.webp 960w, /img/visual-design/01-ranthambore-1600.webp 1600w, /img/visual-design/01-ranthambore-2400.webp 2400w"
+  },
+  "visual-design/02-europe": {
+    "width": 3277,
+    "height": 4096,
+    "src": "/img/visual-design/02-europe-960.webp",
+    "srcset": "/img/visual-design/02-europe-480.webp 480w, /img/visual-design/02-europe-960.webp 960w, /img/visual-design/02-europe-1600.webp 1600w, /img/visual-design/02-europe-2400.webp 2400w"
+  },
+  "visual-design/03-holi-1": {
+    "width": 1984,
+    "height": 2806,
+    "src": "/img/visual-design/03-holi-1-960.webp",
+    "srcset": "/img/visual-design/03-holi-1-480.webp 480w, /img/visual-design/03-holi-1-960.webp 960w, /img/visual-design/03-holi-1-1600.webp 1600w, /img/visual-design/03-holi-1-1984.webp 1984w"
+  },
+  "visual-design/04-dubai": {
+    "width": 2304,
+    "height": 4096,
+    "src": "/img/visual-design/04-dubai-960.webp",
+    "srcset": "/img/visual-design/04-dubai-480.webp 480w, /img/visual-design/04-dubai-960.webp 960w, /img/visual-design/04-dubai-1600.webp 1600w, /img/visual-design/04-dubai-2304.webp 2304w"
+  },
+  "visual-design/05-bali": {
+    "width": 2304,
+    "height": 4096,
+    "src": "/img/visual-design/05-bali-960.webp",
+    "srcset": "/img/visual-design/05-bali-480.webp 480w, /img/visual-design/05-bali-960.webp 960w, /img/visual-design/05-bali-1600.webp 1600w, /img/visual-design/05-bali-2304.webp 2304w"
+  },
+  "visual-design/06-whisked": {
+    "width": 2380,
+    "height": 3368,
+    "src": "/img/visual-design/06-whisked-960.webp",
+    "srcset": "/img/visual-design/06-whisked-480.webp 480w, /img/visual-design/06-whisked-960.webp 960w, /img/visual-design/06-whisked-1600.webp 1600w, /img/visual-design/06-whisked-2380.webp 2380w"
+  },
+  "visual-design/07-meghalaya": {
+    "width": 3277,
+    "height": 4096,
+    "src": "/img/visual-design/07-meghalaya-960.webp",
+    "srcset": "/img/visual-design/07-meghalaya-480.webp 480w, /img/visual-design/07-meghalaya-960.webp 960w, /img/visual-design/07-meghalaya-1600.webp 1600w, /img/visual-design/07-meghalaya-2400.webp 2400w"
+  },
+  "visual-design/08-ladakh": {
+    "width": 3277,
+    "height": 4096,
+    "src": "/img/visual-design/08-ladakh-960.webp",
+    "srcset": "/img/visual-design/08-ladakh-480.webp 480w, /img/visual-design/08-ladakh-960.webp 960w, /img/visual-design/08-ladakh-1600.webp 1600w, /img/visual-design/08-ladakh-2400.webp 2400w"
+  },
+  "visual-design/09-holi-2": {
+    "width": 1984,
+    "height": 2806,
+    "src": "/img/visual-design/09-holi-2-960.webp",
+    "srcset": "/img/visual-design/09-holi-2-480.webp 480w, /img/visual-design/09-holi-2-960.webp 960w, /img/visual-design/09-holi-2-1600.webp 1600w, /img/visual-design/09-holi-2-1984.webp 1984w"
+  },
+  "visual-design/10-chardham": {
+    "width": 2304,
+    "height": 4096,
+    "src": "/img/visual-design/10-chardham-960.webp",
+    "srcset": "/img/visual-design/10-chardham-480.webp 480w, /img/visual-design/10-chardham-960.webp 960w, /img/visual-design/10-chardham-1600.webp 1600w, /img/visual-design/10-chardham-2304.webp 2304w"
+  },
+  "visual-design/11-womens-day": {
+    "width": 1080,
+    "height": 1350,
+    "src": "/img/visual-design/11-womens-day-960.webp",
+    "srcset": "/img/visual-design/11-womens-day-480.webp 480w, /img/visual-design/11-womens-day-960.webp 960w, /img/visual-design/11-womens-day-1080.webp 1080w"
+  },
+  "ai-learning-platform/01-cover": {
+    "width": 3200,
+    "height": 1800,
+    "src": "/img/ai-learning-platform/01-cover-960.webp",
+    "srcset": "/img/ai-learning-platform/01-cover-480.webp 480w, /img/ai-learning-platform/01-cover-960.webp 960w, /img/ai-learning-platform/01-cover-1600.webp 1600w, /img/ai-learning-platform/01-cover-2400.webp 2400w"
+  },
+  "ai-learning-platform/02-cover": {
+    "width": 3200,
+    "height": 2000,
+    "src": "/img/ai-learning-platform/02-cover-960.webp",
+    "srcset": "/img/ai-learning-platform/02-cover-480.webp 480w, /img/ai-learning-platform/02-cover-960.webp 960w, /img/ai-learning-platform/02-cover-1600.webp 1600w, /img/ai-learning-platform/02-cover-2400.webp 2400w"
+  },
+  "ai-learning-platform/03-dashboard": {
+    "width": 1280,
+    "height": 1440,
+    "src": "/img/ai-learning-platform/03-dashboard-960.webp",
+    "srcset": "/img/ai-learning-platform/03-dashboard-480.webp 480w, /img/ai-learning-platform/03-dashboard-960.webp 960w, /img/ai-learning-platform/03-dashboard-1280.webp 1280w"
+  },
+  "ai-learning-platform/04-ai-advisor": {
+    "width": 767,
+    "height": 1843,
+    "src": "/img/ai-learning-platform/04-ai-advisor-767.webp",
+    "srcset": "/img/ai-learning-platform/04-ai-advisor-480.webp 480w, /img/ai-learning-platform/04-ai-advisor-767.webp 767w"
+  },
+  "ai-learning-platform/05-architecture": {
+    "width": 495,
+    "height": 270,
+    "src": "/img/ai-learning-platform/05-architecture-495.webp",
+    "srcset": "/img/ai-learning-platform/05-architecture-480.webp 480w, /img/ai-learning-platform/05-architecture-495.webp 495w"
+  },
+  "ai-learning-platform/06-sketches": {
+    "width": 744,
+    "height": 486,
+    "src": "/img/ai-learning-platform/06-sketches-744.webp",
+    "srcset": "/img/ai-learning-platform/06-sketches-480.webp 480w, /img/ai-learning-platform/06-sketches-744.webp 744w"
+  },
+  "ecom-suite/15-cover": {
+    "width": 2800,
+    "height": 1800,
+    "src": "/img/ecom-suite/15-cover-960.webp",
+    "srcset": "/img/ecom-suite/15-cover-480.webp 480w, /img/ecom-suite/15-cover-960.webp 960w, /img/ecom-suite/15-cover-1600.webp 1600w, /img/ecom-suite/15-cover-2400.webp 2400w"
+  }
+}

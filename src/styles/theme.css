@@ -1,0 +1,85 @@
+/* ─── Design tokens: Magic UI style ──────────────────────────────
+   Magic UI = shadcn-style neutral base (white, zinc greys, black text),
+   1px hairline borders, soft shadows, and motion as the accent
+   (shimmer, border beams, marquees, blur-fade reveals).
+   Brand palette (Color System.pdf): Ink Grey-800..200, Teal-800..200 (Teal-400/300/200 are
+   Teal-500 at 75/50/25%), Red-800..200 for errors.
+   Type: headings 48px, body 18px. */
+/* static: every token is emitted, so var(--color-*) also works in inline styles */
+@theme static {
+  --font-sans: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  --color-paper: #ffffff;        /* page background */
+  --color-paper-2: #f7f8f9;      /* soft surfaces (Grey-200 at 25%) */
+  --color-ink: #0f172a;          /* Grey-800: headings + body */
+  --color-ink-2: #454b5b;        /* Grey-700 */
+  --color-muted: #454b5b;        /* Grey-700: secondary text (8:1 on white) */
+  --color-line: #dee1e8;         /* Grey-200: hairlines */
+
+  --color-aqua: #00a59a;         /* Teal-500: brand fills, glows */
+  --color-aqua-hover: #008c83;   /* Teal-600: pressed / hover fill */
+  --color-red-400: #c24d40;      /* error field border */
+  --color-red-500: #ae1100;      /* error tip text (7:1 on white) */
+  --color-grey-100: #eff1f5;     /* section tint (Process) */
+  --color-teal-50: #eef5f5;
+  --color-teal-400: #40bcb4;     /* Teal-500 at 75% */
+  --color-gel-pen: #1f3fb0;      /* blue gel-pen ink for the handwriting on the About canvas */
+  --color-teal-700: #00736b;     /* CTA hover */
+  --color-teal-800: #005953;     /* button hover, submit */
+  --color-grey-500: #b0b5bd;     /* placeholders */
+  --color-grey-600: #7a808d;     /* placeholders */
+  --color-aqua-soft: #e5f6f5;    /* Teal-500 at 10%: tints */
+  --color-aqua-mid: #bfe9e6;       /* Teal-200 */
+  --color-aqua-deep: #00a59a;    /* Teal-500: large highlighted text (3.1:1 on white) */
+  --color-accent: #00a59a;
+  --color-aqua-link: #00736b;    /* Teal-700: small text and links (5.7:1 on white) */
+  --color-accent-ink: #00a59a;
+  --color-accent-dark: #00a59a;
+  --color-night: #0f172a;
+  --color-night-muted: #b0b5bd;   /* Grey-500 */
+
+  /* Scrapbook, sticky notes and decorative pastels */
+  --color-pastel-aqua: #bfe9e6;   /* Teal-200 */
+  --color-pastel-lime: #e0f5ce;
+  --color-pastel-pink: #ffe0e8;
+  --color-pastel-butter: #fff1bf;
+  --color-note-yellow: #fff0a6;
+  --color-note-pink: #ffc9d6;
+  --color-note-green: #d9f2b4;
+  --color-tape-lime: #80d2cc;   /* Teal-300 */
+  --color-mint-lime: #d6f8c4;
+  --color-mint: #bdf5dc;
+  --color-mint-aqua: #bcf0ee;
+  --color-mint-sky: #bfe9e6;     /* Teal-200 */
+  --color-mint-edge: #005953;    /* Teal-800: border on hover */
+  --gradient-mint: linear-gradient(135deg, #d6f8c4 0%, #bdf5dc 50%, #bcf0ee 100%); /* same pastel gradient as the logo */
+  --color-pen-red: #ae1100;     /* Red-500 */
+  --color-pen-pink: #c24d40;    /* Red-400 */
+  --color-old-paper: #f8f3e6;
+  --color-photo-paper: #fffdf8;
+  --color-stamp-paper: #fffaf0;
+  --color-stamp-edge: #ede3d0;
+
+  /* Headings 48, body 18 (headings step down on small screens) */
+  --text-display: clamp(2.25rem, 1.7rem + 2.4vw, 3rem);
+  --text-display--line-height: 1.08;
+  --text-display--letter-spacing: -4px;
+  --text-h1: clamp(2.25rem, 1.7rem + 2.4vw, 3rem);
+  --text-h1--line-height: 1.1;
+  --text-h1--letter-spacing: -4px;
+  --text-h2: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+  --text-h2--line-height: 1.15;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h3: 1.25rem;
+  --text-h3--line-height: 1.25;
+  --text-h3--letter-spacing: -0.01em;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.75rem;
+
+  --radius-card: 16px;
+  --shadow-hover: 0 14px 36px -14px rgb(0 89 83 / 0.35);                                  /* hovered buttons and cards */
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px -12px rgb(0 0 0 / 0.12);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+}

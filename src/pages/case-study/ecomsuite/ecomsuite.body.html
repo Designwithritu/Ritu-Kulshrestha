@@ -1,0 +1,170 @@
+<div class="bar" id="bar"></div>
+<nav class="nav" id="nav" aria-label="Chapters"></nav>
+
+<header>
+ <div class="wrap">
+  <div class="top"><a href="/#work">&larr; All work</a><a href="#wrap">Skip to takeaways</a></div>
+  <span class="tag">Product design</span>
+  <h1>eCom<span class="br">Suite</span></h1>
+  <p class="sub">A calm control room for Amazon sellers.</p>
+  <div class="meta">
+   <div><b>Company</b><span>Sosimtech</span></div>
+   <div><b>Role</b><span>UX/UI design, 0 to 1</span></div>
+   <div><b>Timeline</b><span>6 weeks, 2025</span></div>
+   <div><b>Platform</b><span>Web app</span></div>
+   <div><b>Tools</b><span>Figma, prototype</span></div>
+  </div>
+  <div class="board">
+   <div class="scr"><div class="proto" id="proto">
+    <div class="psteps"><span data-s="0" class="on">1 &middot; Create account</span><span data-s="1">2 &middot; Sign in</span><span data-s="2">3 &middot; Home, before linking</span><span data-s="3">4 &middot; Home, after linking</span></div>
+    <div class="stage" id="stage">
+     <img data-s="0" class="on" src="/img/ecomsuite/signup.jpg" alt="Create an account screen" width="1600" height="1000">
+     <img data-s="1" src="/img/ecomsuite/signin.jpg" alt="Sign-in screen" width="1600" height="1000">
+     <img data-s="2" src="/img/ecomsuite/home-before.jpg" alt="Home before the Amazon account is linked" width="1600" height="1000">
+     <img data-s="3" src="/img/ecomsuite/home-after.jpg" alt="Home after linking, with KPI cards" width="1600" height="1000">
+     <img class="rv" id="rv-bar" src="/img/ecomsuite/signup-filled.jpg" alt="" style="clip-path:inset(47.2% 25% 43.5% 39.7%)">
+     <img class="rv" id="rv-chk" src="/img/ecomsuite/signup-filled.jpg" alt="" style="clip-path:inset(57.5% 25% 39.8% 40%)">
+     <span class="mask" id="mask" style="left:45.1%;top:49.7%;width:29.4%;height:3.7%"></span>
+     <span class="t" id="f-first" style="left:40.75%;top:26.1%"></span><span class="t" id="f-last" style="left:65.2%;top:26.1%"></span>
+     <span class="t" id="f-phone" style="left:45.75%;top:35%"></span><span class="t" id="f-email" style="left:65.2%;top:35%"></span>
+     <span class="t" id="f-pw" style="left:40.75%;top:43.9%"></span><span class="t" id="f-cpw" style="left:65.2%;top:43.9%"></span>
+     <span class="t si" id="s-email" style="left:45.75%;top:42.2%"></span><span class="t si" id="s-pw" style="left:45.75%;top:51.5%"></span>
+     <svg class="cur" id="cur" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 2l14 10-6.2 1.2L16 21l-3 1-3.2-7.6L5 18z" fill="#09090B" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+     <span class="rip" id="rip"></span>
+     <div class="busy" id="busy"></div>
+    </div>
+    <p class="pcap">Auto-playing prototype of the flow. Screens use sample data; the email activation and Amazon authorisation steps are not drawn.</p>
+   </div></div>
+   
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="first" id="overview" data-label="Overview"><div class="wrap"><div class="g">
+ <div class="txt"><p class="k">Overview</p><h2>The first time a seller logs in, there is nothing to look at.</h2></div>
+ <div class="vis">
+  <p style="font-size:17px;color:var(--ink)">No revenue, no units sold, no alerts. Most dashboards greet that moment with a grid of zeros. This project is about that moment, and about a tool people use all day without getting tired of it.</p>
+  <p>eComSuite is a web platform that connects to a seller's Amazon account and brings stock, alerts and account health into one place. I designed the core of it: sign-up, the home, inventory, notifications and the visual system behind them.</p>
+  <div class="brief">
+   <div><b>The challenge</b><span>Make the first login useful when there is no data, and keep a tool people use all day calm.</span></div>
+   <div><b>Who it is for</b><span>Amazon sellers and the teams they work with</span></div>
+   <div><b>What I owned</b><span>Sign-up, home, inventory, notifications and the design system</span></div>
+   <div><b>The constraint</b><span>0 to 1, web app, 6 weeks</span></div>
+  </div>
+  <div class="cmp" style="margin-top:22px">
+   <div class="box yes"><h3>What it is</h3><ul class="lst"><li>A seller-side web app for owners and their teams</li><li>A sign-up that ends in a linked Amazon account</li><li>Home, inventory, notifications and news</li></ul></div>
+   <div class="box no"><h3>What it is not</h3><ul class="lst"><li>A customer-facing shop; it is the back office behind one</li><li>Amazon itself; it connects to an existing account</li><li>The whole product; the live site lists more modules</li></ul></div>
+  </div>
+  <div class="pr">
+   <div><h3>Calm by default</h3><p>Soft purple for people who stare at it for hours.</p></div>
+   <div><h3>Colour means something</h3><p>Purple is brand and action. Other colours carry status.</p></div>
+   <div><h3>Never show empty</h3><p>No data yet? Show the next step.</p></div>
+   <div><h3>One clear next step</h3><p>One primary action per state.</p></div>
+  </div>
+ </div>
+</div></div></section>
+
+<section id="start" data-label="1 · Getting started"><div class="wrap"><div class="g">
+ <div class="txt stick"><p class="k">01 &middot; Getting started</p><h2>Make the first five minutes a clear path.</h2>
+  <p>Sign-up is where a seller decides if the tool is worth their time, so the whole journey sits on screen before anything is asked.</p>
+  <ul class="lst"><li>A five-step roadmap beside the form</li><li>Only the essentials are required; the marketing opt-in starts unchecked</li><li>A strength bar and live checklist replace guess-and-fail</li></ul>
+  </div>
+ <div class="vis"><p class="lbl">The roadmap beside the form</p>
+  <ol class="road"><li class="in"><b>Register</b>Name, email, contact number and a strong password, or Google</li><li class="in"><b>Activate</b>Click the link sent to your email</li><li class="in"><b>Link Amazon</b>Sign in with your credentials and link securely</li><li><b>Subscribe</b>Choose the features that suit your business</li><li><b>Grow</b>Grow your business with the product</li></ol>
+  <p style="color:var(--mute);font-size:13px">The prototype at the top plays steps 1 to 3. The roadmap is shown to the person on the sign-up screen itself.</p></div><div class="dt"><p><b>Decision</b>One layout for sign-in and sign-up, with the journey visible up front.</p><p><b>Trade-off</b>Five steps can make sign-up look longer than it is. I chose expectation-setting over a shorter-looking page.</p></div>
+</div></div></section>
+
+<section id="empty" data-label="2 · The empty home"><div class="wrap"><div class="g wide">
+ <div class="txt"><div class="a"><p class="k">02 &middot; The empty home</p><h2>An account with no data should not look broken.</h2></div>
+  <div class="b" style="padding-top:26px"><p>Before the Amazon account is linked there is nothing to chart. So the home swaps the KPI row for what linking unlocks, with one primary action. Notifications and news stay in both states, so the page is never blank.</p></div></div>
+ <div class="vis"><ol class="notes">
+   <li>Before linking, the home has one primary action: Link Amazon Account.</li>
+   <li>"Enjoy Benefits by Linking Your Business" replaces the KPI row with what the person gains.</li>
+   <li>After linking, KPI Metrics appear, the header action becomes Upgrade to Premium, and Explore Features opens deeper tools.</li></ol>
+  <p style="color:var(--mute);font-size:13px">The prototype at the top plays this flow on a loop.</p></div>
+ <div class="vis"><div class="dt"><p><b>Decision</b>A separate home for each state, instead of one layout with empty cards.</p><p><b>Trade-off</b>Two layouts to design and maintain, and the benefits block is persuasion, not data. The gain: nobody lands on a grid of zeros.</p></div></div>
+</div></div></section>
+
+<section id="home" data-label="3 · Home layout"><div class="wrap"><div class="g wide">
+ <div class="txt"><div class="a"><p class="k">03 &middot; Home layout</p><h2>Action first, chart second.</h2></div>
+  <div class="b" style="padding-top:26px"><p>I explored a chart-led and an action-led home and took both to feedback. Option 2 answers "what needs me?" before "how are we doing?". Its four KPIs sit on quiet white cards, so colour appears only when something needs a decision.</p></div></div>
+ <div class="vis"><div class="cmp2">
+  <div><p class="lbl">Option 1 &middot; Chart-led<span class="tagc n">Not chosen</span></p><figure class="win"><div class="wb"><i></i><i></i><i></i><span>Option 1 · Home</span></div><div class="in"><img src="/img/ecomsuite/opt2.jpg" alt="Option 1 dashboard with a large weekly Data Insights bar chart" loading="lazy"><i class="pin" style="left:72%;top:55%">1</i><i class="pin" style="left:84%;top:21%">2</i></div></figure><ol class="lg"><li>Each day has two bars, one per week, so the chart compares two weeks. There is no legend to say which is which.</li><li>Four KPIs sit on top, but the chart takes the largest area on the page.</li></ol></div>
+  <div><p class="lbl">Option 2 &middot; Action-led<span class="tagc y">Chosen</span></p><figure class="win"><div class="wb"><i></i><i></i><i></i><span>Option 2 · Home</span></div><div class="in"><img src="/img/ecomsuite/home-after.jpg" alt="Option 2 home with KPI Metrics, Latest Notifications, Explore Features and Latest News" loading="lazy"><i class="pin" style="left:93%;top:10%">1</i><i class="pin" style="left:62%;top:32.5%">2</i><i class="pin" style="left:68.7%;top:65%">3</i></div></figure><ol class="lg"><li>Upgrade to Premium and Need Help sit in the header, so the first thing to see is a next step.</li><li>KPI cards stay white; colour appears only on the change lines and on "Risk".</li><li>Explore Features holds the entry points, including analytics.</li></ol></div>
+ </div>
+ <div class="scroll" style="margin-top:6px"><table><tr><th></th><th>Option 1 &middot; Chart-led</th><th>Option 2 &middot; Action-led</th></tr>
+  <tr><td>Answers first</td><td>"How are we doing this week?"</td><td>"What needs me?"</td></tr>
+  <tr><td>Largest area</td><td>The Data Insights chart</td><td>KPI Metrics, with alerts and entry points below</td></tr>
+  <tr><td>Where colour goes</td><td>Purple and pink bars carry the page</td><td>Only change lines and status words</td></tr>
+  <tr><td>Analytics</td><td>In view, at a glance</td><td>One click deeper, under Explore Features</td></tr></table></div>
+  <p style="color:var(--mute);font-size:13px;margin-top:10px">Option 2 is the home in the prototype at the top. Click either screen to enlarge it.</p></div>
+ <div class="vis"><div class="dt"><p><b>Decision</b>Take Option 2 forward. Analytics moved behind Explore Features, where Business Overview and Sales Analytics sit as entry points.</p><p><b>Trade-off</b>Option 1 gives a visual rhythm, but its largest area went to a two-week chart with no legend. Option 2 gives up that glance, and analytics now take one more click.</p></div></div>
+</div></div></section>
+
+<section id="inventory" data-label="4 · Inventory"><div class="wrap"><div class="g">
+ <div class="txt stick"><p class="k">04 &middot; Inventory</p><h2>Dense data, with the risky action out of sight.</h2>
+  <p>Inventory is where sellers compare costs and SKUs, and where a slip is expensive. Filters sit above a dense, sortable table. Select rows and a red Bulk Delete appears; it is the only red button, and it exists only when it can be used.</p>
+  </div>
+ <div class="vis"><p class="lbl">Default</p><figure class="win"><div class="wb"><i></i><i></i><i></i><span>Manage Inventory · Default</span></div><div class="in"><img src="/img/ecomsuite/inv-top.jpg" alt="Manage Inventory with filters and Add, Template and Upload buttons" loading="lazy"><i class="pin" style="left:7.5%;top:53%">1</i><i class="pin" style="left:87%;top:43%">2</i></div></figure><p class="lbl">Rows selected</p><figure class="win"><div class="wb"><i></i><i></i><i></i><span>Manage Inventory · Rows selected</span></div><div class="in"><img src="/img/ecomsuite/inv-sel-top.jpg" alt="Manage Inventory with rows selected and a red Bulk Delete button" loading="lazy"><i class="pin" style="left:92.5%;top:43%">3</i></div></figure><ol class="lg"><li>Filters sit above the table: shipped date, FBA ID, SKU and Ship to Amazon.</li><li>Add, Template and Upload are grouped in one toolbar for bulk work.</li><li>Select rows and the only red button, Bulk Delete, appears.</li></ol></div><div class="dt"><p><b>Decision</b>Filters first, then a dense table. Destructive actions appear only after a selection.</p><p><b>Trade-off</b>Eight columns suit comparing SKUs but are heavy on small screens. Hiding Bulk Delete prevents slips, but people must select before they discover it.</p></div>
+</div></div></section>
+
+<section id="alerts" data-label="5 · Notifications"><div class="wrap"><div class="g">
+ <div class="txt stick"><p class="k">05 &middot; Notifications</p><h2>Know what is new, and what matters.</h2>
+  <p>Account alerts and market news do different jobs, so news lives on its own page. In alerts, unread is unmistakable: a count on the tab, a tinted row, and double ticks once read. Priority is a small tag beside the title.</p>
+  </div>
+ <div class="vis"><figure class="win"><div class="wb"><i></i><i></i><i></i><span>Notifications</span></div><div class="in"><img src="/img/ecomsuite/notif-v2.jpg" alt="Notifications list with an unread count, tinted unread row and read ticks" loading="lazy"><i class="pin" style="left:27%;top:22%">1</i><i class="pin" style="left:93%;top:29%">2</i><i class="pin" style="left:91.5%;top:49.6%">3</i></div></figure><ol class="lg"><li>An unread count on the tab.</li><li>A tinted row marks what is unread.</li><li>Double ticks once an item is read.</li></ol></div><div class="dt"><p><b>Decision</b>Split news from alerts, and make "unread" unmistakable.</p><p><b>Trade-off</b>Counts, tints and ticks add weight to a list people should skim. I accepted that, because a missed account alert costs more than a busier list.</p></div>
+</div></div></section>
+
+<section id="system" data-label="6 · Colour and tokens"><div class="wrap"><div class="g wide">
+ <div class="txt"><div class="a"><p class="k">06 &middot; Colour and tokens</p><h2>Semantic tokens: components ask for a job, not a colour.</h2></div>
+  <div class="b" style="padding-top:26px"><p>Components use the names in the first column. The palette behind them can change without touching a single component. I sampled every colour in the final screens and merged near-duplicates: reds 5 to 3, greens 3 to 2, purples 4 to 2, text greys 6 to 2.</p></div></div>
+ <div class="vis"><div class="scroll"><table class="tk2"><tr><th colspan="1">Token</th><th>Primitive</th><th>Used for</th><th>Contrast</th></tr><tr><td><i style="background:#6A5ACD"></i>--color-action-primary</td><td><span class="pn">purple-600</span><br>#6A5ACD</td><td>Primary buttons, nav rail, icons, active tab</td><td><em class="cc ok">5.3:1 AA</em></td></tr><tr><td><i style="background:#D92D21"></i>--color-action-destructive</td><td><span class="pn">error-600</span><br>#D92D21</td><td>Bulk Delete and other destructive actions</td><td><em class="cc ok">4.8:1 AA</em></td></tr><tr><td><i style="background:#151515"></i>--color-text-primary</td><td><span class="pn">neutral-900</span><br>#151515</td><td>Headings, body, table text</td><td><em class="cc ok">18.3:1 AA</em></td></tr><tr><td><i style="background:#495260"></i>--color-text-secondary</td><td><span class="pn">neutral-500</span><br>#495260</td><td>Subtitles, hints, timestamps</td><td><em class="cc ok">7.9:1 AA</em></td></tr><tr><td><i style="background:#192256"></i>--color-text-metric</td><td><span class="pn">neutral-navy</span><br>#192256</td><td>KPI labels and values</td><td><em class="cc ok">15.0:1 AA</em></td></tr><tr><td><i style="background:#4F3BC4"></i>--color-text-link</td><td><span class="pn">purple-700</span><br>#4F3BC4</td><td>Inline links, "Forgot Password ?"</td><td><em class="cc ok">7.6:1 AA</em></td></tr><tr><td><i style="background:#FFFFFF"></i>--color-text-on-action</td><td><span class="pn">neutral-0</span><br>#FFFFFF</td><td>Text on purple and red buttons</td><td><em class="cc ok">5.3:1 AA</em></td></tr><tr><td><i style="background:#FCFCFC"></i>--color-surface-page</td><td><span class="pn">neutral-25</span><br>#FCFCFC</td><td>App background</td><td><span class="nav_">n/a</span></td></tr><tr><td><i style="background:#FFFFFF"></i>--color-surface-card</td><td><span class="pn">neutral-0</span><br>#FFFFFF</td><td>Cards, tables, inputs</td><td><span class="nav_">n/a</span></td></tr><tr><td><i style="background:#6A5ACD"></i>--color-surface-nav</td><td><span class="pn">purple-600</span><br>#6A5ACD</td><td>Side navigation rail</td><td><span class="nav_">n/a</span></td></tr><tr><td><i style="background:#EEF2FF"></i>--color-surface-selected</td><td><span class="pn">purple-50</span><br>#EEF2FF</td><td>Active nav item, unread row, card edge</td><td><span class="nav_">n/a</span></td></tr><tr><td><i style="background:#C4CFDD"></i>--color-border-input</td><td><span class="pn">neutral-300</span><br>#C4CFDD</td><td>Input and button outlines</td><td><em class="cc no">1.6:1 fails 3:1</em></td></tr><tr><td><i style="background:#049C3C"></i>--color-status-positive</td><td><span class="pn">success-600</span><br>#049C3C</td><td>Upward change, passed rule</td><td><em class="cc no">3.6:1 fails AA</em></td></tr><tr><td><i style="background:#E3372A"></i>--color-status-negative</td><td><span class="pn">error-500</span><br>#E3372A</td><td>Downward change, failed rule, errors</td><td><em class="cc no">4.3:1 fails AA</em></td></tr><tr><td><i style="background:#F97316"></i>--color-status-attention</td><td><span class="pn">orange-500</span><br>#F97316</td><td>Account health: Risk</td><td><em class="cc no">2.8:1 fails AA</em></td></tr><tr><td><i style="background:#C2410C"></i>--color-status-attention-text</td><td><span class="pn">orange-700</span><br>#C2410C</td><td>Orange text on white that must pass AA (derived)</td><td><em class="cc ok">5.2:1 AA</em></td></tr><tr><td><i style="background:#FFEFB9"></i>--color-priority-medium-bg</td><td><span class="pn">amber-100</span><br>#FFEFB9</td><td>Medium Priority tag background</td><td><em class="cc no">3.2:1 fails AA</em></td></tr><tr><td><i style="background:#B4792D"></i>--color-priority-medium-text</td><td><span class="pn">amber-700</span><br>#B4792D</td><td>Medium Priority tag text</td><td><em class="cc no">3.2:1 fails AA</em></td></tr><tr><td><i style="background:#ECC3C9"></i>--color-priority-high-bg</td><td><span class="pn">error-200</span><br>#ECC3C9</td><td>High Priority tag background</td><td><em class="cc no">4.2:1 fails AA</em></td></tr><tr><td><i style="background:#B5192A"></i>--color-priority-high-text</td><td><span class="pn">error-700</span><br>#B5192A</td><td>High Priority tag text</td><td><em class="cc no">4.2:1 fails AA</em></td></tr><tr><td><i style="background:#D92D21"></i>--color-badge-count</td><td><span class="pn">error-600</span><br>#D92D21</td><td>Unread count badge</td><td><em class="cc ok">4.8:1 AA</em></td></tr></table></div>
+  <p class="audit"><b>What the contrast column shows.</b> Five shipped text colours fall below the 4.5:1 that small text needs (green and red change lines, orange "Risk", both priority tags), and the input border is 1.6:1 against the 3:1 a field edge needs. The 24px bold KPI values only need 3:1. I added one derived fix, <b>status.attention-text</b>; darker steps for the rest are the next decision.</p></div>
+ <div class="vis"><div class="dt"><p><b>Decision</b>One purple for brand and action. Red, green and orange only ever mean status.</p><p><b>Trade-off</b>Less visual punch than a multi-colour palette, and the shipped status colours need darker steps before they pass for small text.</p></div></div>
+</div></div></section>
+
+<section id="components" data-label="7 · Components"><div class="wrap"><div class="g wide">
+ <div class="txt"><div class="a"><p class="k">07 &middot; Components</p><h2>Eight components, one set of tokens.</h2></div>
+  <div class="b" style="padding-top:26px"><p>Each component is built only from the tokens above. Tabs, checkbox, toggle, fields, password and pagination are live, so try them. Parts marked Proposed are not in the shipped screens; I added them so the system is ready for long tables and settings.</p></div></div>
+ <div class="vis"><div class="cg ui cg2">
+<div class="tile"><h4>Buttons</h4><div class="row"><span class="ub"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg>Add</span><span class="ub o">Need Help ?</span><span class="ub d"><svg width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M6 7h12l-1 14H7L6 7zm3-4h6l1 2h4v2H4V5h4l1-2z"/></svg>Bulk Delete</span></div><span class="ul">Forgot Password ?</span></div>
+<div class="tile"><h4>Tabs and filters</h4><div class="utabs" id="tabs"><button class="on">All</button><button><span class="cnt">12</span>Unread</button><button>Read</button></div></div>
+<div class="tile"><h4>Priority tags and badges</h4><div class="row"><span class="ptag m">Medium Priority</span><span class="ptag h">High Priority</span><span class="cnt">12</span></div></div>
+<div class="tile"><h4>Checkbox and toggle <em>Proposed</em></h4><div class="row"><label class="chk"><input type="checkbox"><i></i>Unchecked</label><label class="chk"><input type="checkbox" checked><i></i>Checked</label></div><div class="row" style="margin-top:16px"><label class="tg"><input type="checkbox" checked><i></i>On</label><label class="tg"><input type="checkbox"><i></i>Off</label></div></div>
+<div class="tile full"><h4>KPI cards</h4><div class="kc">
+   <div class="kp"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M9 8h6M9 11h6M10 8c3 0 3 5 0 5l4 4" stroke-linecap="round"/></svg><div><small>Revenue</small><strong>&#8377; 34,000</strong><em class="up">&#8599; 12.5% from last month</em></div></div>
+   <div class="kp"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 4h2l2 11h11l2-8H6"/><circle cx="9" cy="19" r="1.2"/><circle cx="17" cy="19" r="1.2"/></svg><div><small>Units Sold</small><strong>5,000</strong><em class="dn">&#8600; 8.5% from last month</em></div></div>
+   <div class="kp"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/><path d="M12 9v4M10 11h4"/></svg><div><small>Account health</small><span class="rk">Risk</span></div></div>
+   <div class="kp"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="4" y="4" width="16" height="5" rx="1"/><path d="M5 9v10h14V9M10 13h4"/></svg><div><small>Stock at Risk</small><strong>14 <span style="font-size:13px;font-weight:600">SKU</span></strong></div></div></div>
+   </div>
+<div class="tile"><h4>Input and password rules</h4><div class="fs fs2">
+   <div class="fld"><small>Default</small><label for="e1">Email ID <b>*</b></label><input class="inp" id="e1" type="email" placeholder="you@mail.com"></div>
+   <div class="fld"><small>Focus</small><label for="e2">Email ID <b>*</b></label><input class="inp f" id="e2" type="email" value="jane.austin@" aria-label="Email ID, focus state"></div>
+   <div class="fld"><small>Error</small><label for="e3">Email ID <b>*</b></label><input class="inp e" id="e3" type="email" value="jane.austin" aria-invalid="true"><div class="msg">Enter a valid email address.</div></div></div>
+   <div style="height:14px"></div><div class="fld"><label for="pw">Password <b>*</b></label><input class="inp" id="pw" type="password" placeholder="Try typing a password" autocomplete="off"><div class="sb" id="sb"><i></i><i></i><i></i><i></i></div><div class="rl" id="rl"><span id="r1">At least 6 characters</span><span id="r2">At least 1 special character</span></div></div></div>
+<div class="tile"><h4>Navigation rail and pagination</h4><div class="rw"><div class="rail"><span class="on"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></span><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/></svg></span><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></span></div></div><p class="subh">Pagination <em>Proposed</em></p><div class="pg" id="pg"><button aria-label="Previous">&lsaquo;</button><button class="on">1</button><button>2</button><button>3</button><span>&hellip;</span><button>12</button><button aria-label="Next">&rsaquo;</button></div></div>
+<div class="tile full"><h4>Notification rows</h4><div class="nr"><div class="u"><b>Welcome to our newest team member!</b><span class="ptag m">Medium Priority</span><small>A new member, Alex Carter, has come on board with us.</small><small>&#9719; 2 minutes ago</small></div><div><b>Welcome to our newest team member!</b><span class="ptag h">High Priority</span><small>A new member, Alex Carter, has come on board with us.</small><small>&#9719; 2 minutes ago</small><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13l4 4 7-9M11 15l2 2 9-11"/></svg></div></div></div>
+</div>
+ </div>
+</div></div></section>
+
+<section id="wrap" data-label="8 · Wrap-up"><div class="wrap"><div class="g">
+ <div class="txt"><p class="k">08 &middot; Wrap-up</p><h2>What I chose, and what it cost.</h2>
+  <p>Requirements became flows and screens. I built options in Figma and refined them with feedback, then checked the work before calling it done.</p></div>
+ <div class="vis">
+  <p class="lbl">How it got built</p>
+  <ol class="road six"><li class="in"><b>Requirements</b>What the product must do</li><li class="in"><b>Flows</b>Sign-up to first value</li><li class="in"><b>Options</b>Built in Figma</li><li class="in"><b>Feedback</b>Refined with the team</li><li class="in"><b>Evaluation</b>Heuristic review and usability testing, 8+ core flows</li><li class="in"><b>Fixes</b>Issues found were fixed</li></ol>
+  <p class="lbl" style="margin-top:20px">Trade-offs at a glance</p>
+  <div class="scroll"><table><tr><th>Area</th><th>I chose</th><th>It cost</th></tr><tr><td>Home, empty state</td><td>A separate home before linking</td><td>One layout to maintain</td></tr><tr><td>Home, content</td><td>Action-led: KPIs, alerts, entry points</td><td>The chart-led visual pulse</td></tr><tr><td>Onboarding</td><td>A visible five-step roadmap</td><td>A shorter-looking sign-up</td></tr><tr><td>Passwords</td><td>Strength bar and live checklist</td><td>A plainer form</td></tr><tr><td>Inventory</td><td>Dense table; Bulk Delete only on selection</td><td>Small-screen comfort; instant discovery of delete</td></tr><tr><td>Notifications</td><td>Unread count, tint and ticks</td><td>A lighter list</td></tr><tr><td>Colour</td><td>One purple; status colours kept separate</td><td>Visual punch</td></tr></table></div>
+  <div class="sumline" style="margin-top:40px">
+   <div><h3>What I learned</h3><ul class="lst"><li>The empty state is where trust is won or lost.</li><li>Restraint is a design decision: less colour made the important things easier to find.</li><li>Naming the trade-off early makes a decision easier to defend.</li></ul></div>
+   <div><h3>What I would do next</h3><ul class="lst"><li>Measure time to first linked account.</li><li>Test whether analytics one click deeper is found and used.</li><li>Design a mobile layout for stock and alerts on the go.</li></ul></div>
+  </div>
+  <a class="next" href="/work/bidsquare"><span><span class="k" style="margin:0">Next case study</span><br><b>Bidsquare</b></span><span>&rarr;</span></a>
+ </div>
+</div></div></section>
+</main>
+
+<footer><div class="wrap"><span>Ritu Kulshrestha &middot; UX / Product Designer</span><span>Screens use sample data. Work done at Sosimtech.</span></div></footer>
+<div class="lb" id="lb" role="dialog" aria-label="Enlarged image"><img alt=""></div>

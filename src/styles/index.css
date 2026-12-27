@@ -1,0 +1,8 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/caveat";
+
+@import "./theme.css";
+@import "./base.css";
+@import "./components.css";
+@import "./effects.css";
