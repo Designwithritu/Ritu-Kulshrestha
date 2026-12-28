@@ -15,7 +15,7 @@ export default function ProjectCard({ project, className = '' }) {
         />
       </div>
       <div className="flex flex-1 flex-col px-1 pb-1 pt-5">
-        <h3 className="text-h3 font-semibold">{project.name}</h3>
+        <h3 className="text-h3 font-semibold !tracking-normal">{project.name}</h3>
         <p className="mt-1.5 line-clamp-2 text-base leading-[26px] text-grey-600">{project.cardLine}</p>
       </div>
     </div>
