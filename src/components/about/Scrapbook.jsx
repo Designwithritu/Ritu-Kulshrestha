@@ -1,7 +1,7 @@
 import { Minus, Plus, RotateCcw } from 'lucide-react'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { happyThings, intro, stories } from '@/data/scrapbook'
-
+//hey
 // Ritu's scrapbook as an infinite canvas: drag the paper to pan, drag any photo or
 // note to move it. Content lives in src/data/scrapbook.js.
 // All handwriting on the canvas is blue gel-pen ink
