@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom'
 import Badge from '@/components/ui/Badge'
 import FallingPills from '@/components/effects/FallingPills'
 
@@ -22,11 +21,7 @@ export default function Hero() {
           <div className="hero-rise mt-8 flex flex-wrap items-center gap-3 [animation-delay:230ms] lg:mt-5">
             <a href="#work" className="btn btn-primary">
               See my work
-            </a>
-            <Link to="/resume" className="btn btn-ghost">
-              Resume
-            </Link>
-          </div>
+            </a>          </div>
         </div>
       </div>
       {/* Pills fall through the whole section and can be dragged anywhere in it. The bottom padding

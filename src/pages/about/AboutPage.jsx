@@ -1,7 +1,6 @@
 import PixelDog from '@/components/effects/PixelDog'
 import Scrapbook from '@/components/about/Scrapbook'
 import LenticularCarousel from '@/components/effects/LenticularCarousel'
-import ContactCTA from '@/components/sections/ContactCTA'
 import usePageMeta from '@/hooks/usePageMeta'
 import About from '@/pages/home/sections/About'
 
@@ -21,7 +20,6 @@ export default function AboutPage() {
       <div className="container-page py-14 md:py-20">
         <LenticularCarousel slides={slides} label="Selected work" />
       </div>
-      <ContactCTA />
       <PixelDog />
     </>
   )

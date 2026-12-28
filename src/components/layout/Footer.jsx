@@ -18,7 +18,7 @@ const linkClass = 'text-[0.9375rem] text-grey-500 transition-colors hover:text-w
 function Column({ title, children }) {
   return (
     <nav aria-label={title}>
-      <h3 className="font-sans text-[0.9375rem] font-semibold text-white">{title}</h3>
+      <h3 className="font-sans text-[0.9375rem] font-semibold !tracking-normal text-white">{title}</h3>
       <ul className="mt-4 space-y-3">{children}</ul>
     </nav>
   )
@@ -28,7 +28,7 @@ export default function Footer() {
   return (
     <footer className="bg-white px-3 pb-3 pt-3 md:px-4 md:pb-4">
       <div className="overflow-hidden rounded-[var(--radius-card)] bg-ink text-white">
-        <div className="mx-auto max-w-[1184px] px-6 pt-10 md:px-10 md:pt-14">
+        <div className="mx-auto max-w-[1184px] px-6 py-10 md:px-10 md:py-14">
           <div className="grid gap-12 lg:grid-cols-12">
             {/* Call to action */}
             <div className="lg:col-span-5">

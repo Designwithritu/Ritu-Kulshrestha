@@ -31,6 +31,10 @@
   [id] { scroll-margin-top: 6rem; }
 }
 
+/* One letter-spacing for every heading. Outside any layer and !important so it also beats
+   text-* and tracking-* utilities and the eComSuite case study's own stylesheet. */
+h1, h2, h3, h4, h5, h6 { letter-spacing: -2px !important; }
+
 @utility container-page {
   margin-inline: auto;
   width: 100%;

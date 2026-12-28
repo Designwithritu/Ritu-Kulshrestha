@@ -1,6 +1,5 @@
 import { BriefcaseBusiness, Mail } from 'lucide-react'
 import ConnectForm from '@/components/sections/ConnectForm'
-import BorderBeam from '@/components/ui/BorderBeam'
 import SocialIcon from '@/components/ui/SocialIcon'
 import { profile, socials } from '@/data/site'
 
@@ -35,7 +34,6 @@ export default function ContactCTA() {
           </ul>
         </div>
         <div className="relative overflow-clip rounded-[var(--radius-card)] border border-line bg-white p-5 md:p-6 lg:col-span-5 lg:col-start-8">
-          <BorderBeam />
           <ConnectForm />
         </div>
       </div>
