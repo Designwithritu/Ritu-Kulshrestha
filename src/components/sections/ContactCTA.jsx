@@ -6,7 +6,7 @@ import { profile, socials } from '@/data/site'
 // Text sits on the page on the left; only the compact form is boxed, on the right.
 export default function ContactCTA() {
   return (
-    <section id="contact" aria-labelledby="contact-title" className="border-t border-line bg-aqua-soft">
+    <section id="contact" aria-labelledby="contact-title" className="border-t border-line bg-mint-gradient">
       <div className="container-page grid gap-10 py-14 md:py-20 lg:grid-cols-12 lg:items-start">
         <div className="lg:col-span-6">
           <p className="eyebrow">
@@ -16,7 +16,7 @@ export default function ContactCTA() {
           <h2 id="contact-title" className="mt-3 text-h1 font-semibold">
             Let’s get in touch
           </h2>
-          <p className="mt-4 max-w-md text-lead text-grey-600">Tell me what you’re building, where users get stuck and when you need it.</p>
+          <p className="mt-4 max-w-md text-lead text-ink-2">Have a product question, a project in mind, or an open role? Drop a note below, I’m always up for a good conversation.</p>
           <a href={`mailto:${profile.email}`} className="text-hover mt-8 flex items-center gap-2 break-all text-lg font-medium">
             <Mail aria-hidden="true" className="size-5 shrink-0" />
             {profile.email}
