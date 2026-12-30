@@ -2,6 +2,7 @@ import { ArrowRight, BookOpen } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import ProjectCard from '@/components/work/ProjectCard'
 import SectionHead from '@/components/ui/SectionHead'
+import Carousel from '@/components/ui/Carousel'
 import { workProjects } from '@/data/projects'
 
 // The three featured case studies; the rest live on /work.
@@ -13,13 +14,17 @@ export default function Work() {
         <SectionHead id="work-title" eyebrow="Work" icon={BookOpen} title="Product Stories" blurb="Real products with measurable results, and how I figured out the messy middle to make every screen feel like one system." />
 
       <div className="mt-8">
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Phones swipe through the cards; from sm up they're a grid */}
+        <Carousel
+          label="story"
+          className="sm:grid sm:grid-cols-2 sm:overflow-visible lg:grid-cols-3"
+          itemClassName="w-[85%] sm:w-auto"
+          dotsClassName="sm:hidden"
+        >
           {featured.map((p) => (
-            <li key={p.slug} className="flex">
-              <ProjectCard project={p} className="w-full" />
-            </li>
+            <ProjectCard key={p.slug} project={p} className="w-full" />
           ))}
-        </ul>
+        </Carousel>
         <div className="mt-6 flex justify-end">
           <Link to="/work" className="btn btn-primary">
             See all stories <ArrowRight aria-hidden="true" className="inline size-4" />

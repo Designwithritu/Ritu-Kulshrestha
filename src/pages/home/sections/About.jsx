@@ -23,7 +23,7 @@ export default function About({ page = false }) {
           <Heading id="about-title" className={`mt-3 font-semibold ${page ? 'text-display' : 'text-h1'}`}>
             I notice the small things.
           </Heading>
-          <div className="mt-5 space-y-4 text-justify text-grey-600 [hyphens:auto] md:text-left md:[hyphens:manual]">
+          <div className="mt-5 space-y-4 text-left text-grey-600">
             <p>
               I’m Ritu, a Product Designer driven by a simple habit, getting to the root of a problem before touching a solution. Even as a kid, knowing what something was never felt like enough; I wanted to know why it existed and how people used it.
             </p>

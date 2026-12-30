@@ -59,8 +59,8 @@ export default function Nav() {
         </nav>
 
         {open && (
-          <div id="mobile-menu" className="border-t border-line pb-5 pt-2 md:hidden">
-            <ul className="flex flex-col">
+          <div id="mobile-menu" className="border-t border-line pb-7 pt-4 md:hidden">
+            <ul className="flex flex-col gap-3">
               {links.map((l) => (
                 <li key={l.to}>
                   <Link
@@ -74,7 +74,7 @@ export default function Nav() {
                 </li>
               ))}
             </ul>
-            <Link to="/resume" className="btn btn-primary mt-4 w-full">
+            <Link to="/resume" className="btn btn-primary mt-6 w-full">
               <FileText aria-hidden="true" className="size-4" strokeWidth={1.8} />
               View resume
             </Link>
