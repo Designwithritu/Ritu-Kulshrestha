@@ -56,6 +56,7 @@ function outline(points) {
 const SKIP = 'a,button,input,textarea,select,label,summary,[role="button"],[data-grab],[data-draggable],[data-handle]'
 const inFixed = (el) => {
   for (let n = el; n && n !== document.body; n = n.parentElement) {
+    if (n.hasAttribute('data-stack')) continue // home page sections: sticky, but still page content
     const p = getComputedStyle(n).position
     if (p === 'fixed' || p === 'sticky') return true
   }

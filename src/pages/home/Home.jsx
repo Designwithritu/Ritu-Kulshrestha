@@ -1,4 +1,5 @@
 import usePageMeta from '@/hooks/usePageMeta'
+import SectionStack from '@/components/effects/SectionStack'
 import ContactCTA from '@/components/sections/ContactCTA'
 import Hero from './sections/Hero'
 import Tools from './sections/Tools'
@@ -11,15 +12,18 @@ import HiringBand from './sections/HiringBand'
 export default function Home() {
   usePageMeta(null, 'Product & UX designer for e-commerce, SaaS and AI teams. Research-led UX, design systems and front-end collaboration. Bangalore, India · Open to remote or relocation.')
   return (
-    <>
+    <SectionStack>
       <Hero />
       <Work />
       <Process />
-      <Proof />
-      <HiringBand />
-      <Tools />
+      {/* One panel: the two short sections scroll along with Proof instead of stacking */}
+      <div>
+        <Proof />
+        <HiringBand />
+        <Tools />
+      </div>
       <About />
       <ContactCTA />
-    </>
+    </SectionStack>
   )
 }
