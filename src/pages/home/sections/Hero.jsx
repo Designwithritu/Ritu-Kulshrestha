@@ -7,7 +7,7 @@ export default function Hero() {
   return (
     <section className="relative isolate flex min-h-[calc(100svh-70px)] flex-col justify-center overflow-hidden pb-52 pt-16 md:pb-44 md:pt-12 lg:pb-36 lg:pt-8">
       <div className="container-page">
-        <div className="max-w-4xl pl-[13px] sm:pl-[9px] lg:pl-[21px]">
+        <div className="max-w-4xl">
           <Badge className="hero-rise [animation-delay:0ms]">Open to Product &amp; UX/UI roles</Badge>
           <h1 className="hero-rise mt-6 text-display font-semibold [animation-delay:70ms] lg:mt-3">
             <span className="block font-normal text-ink">
