@@ -25,17 +25,13 @@ export default function About({ page = false }) {
           </Heading>
           <div className="mt-5 space-y-4 text-justify text-grey-600 [hyphens:auto] md:text-left md:[hyphens:manual]">
             <p>
-              I’m Ritu, a UX and Product Designer who can’t help noticing things: the bracket under a balcony, marigolds heaped on a pavement, two
-              colours bleeding into each other on wet paper.
+              I’m Ritu, a Product Designer driven by a simple habit, getting to the root of a problem before touching a solution. Even as a kid, knowing what something was never felt like enough; I wanted to know why it existed and how people used it.
             </p>
             <p>
-              Away from the screen I sketch city streets, shape clay, and play with watercolour and fluid art to learn how colour and texture behave.
-              I collect journals, photograph anything I might want to remember, and linger over a well-styled corner.
-              Good craftsmanship gets me every time.
+              That mindset took me from an undergraduate degree in interior design to building digital products, where structured curiosity turns into clear flows, reusable design rules, and interfaces that feel effortless.
             </p>
             <p>
-              I bring the same habit to product design: look closely, try things, care about the details. Usually with a coffee in hand, and happily
-              interrupted by any dog.
+              Off the clock, you’ll find me painting, doing pottery, lifting at the gym, or hanging out with my pet, finding a new recipe of coffee.
             </p>
           </div>
           <Link to={page ? '/resume' : '/about'} className="link chevron mt-5 inline-block">
