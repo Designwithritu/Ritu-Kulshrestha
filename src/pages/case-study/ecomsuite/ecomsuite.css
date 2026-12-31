@@ -34,7 +34,7 @@ figcaption{font-size:13px;color:var(--mute);margin-top:8px}
 .wide .dt p{border-top:1px solid var(--line)}
 @media(max-width:700px){.wide .dt{grid-template-columns:1fr}.wide .txt .b{padding-top:0!important}.wide .txt{display:block}}
 ul.lst{margin:0 0 12px;padding-left:18px;color:var(--ink2)}ul.lst li{margin-bottom:6px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){*:not(.proto *),*:not(.proto *)::before,*:not(.proto *)::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
 /* progress + dots */
 .bar{position:fixed;top:0;left:0;height:3px;background:var(--ink);width:0;z-index:50}

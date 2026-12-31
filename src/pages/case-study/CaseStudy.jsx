@@ -100,7 +100,7 @@ export default function CaseStudy() {
             ['The result', p.tldr.result, Trophy],
           ].map(([h, t, Icon], i) => (
             <div key={h} className={`rounded-[var(--radius-card)] p-7 md:p-8 ${i === 2 ? 'border border-aqua-deep/30 bg-aqua-soft' : 'tile'}`}>
-              <h2 className={`flex items-center gap-2 font-sans text-[1.0625rem] font-semibold ${i === 2 ? 'text-aqua-link' : 'text-muted'}`}>
+              <h2 className={`flex items-center gap-2 font-sans text-[1.0625rem] font-semibold tracking-normal! ${i === 2 ? 'text-aqua-link' : 'text-muted'}`}>
                 <Icon aria-hidden="true" className="size-5" />
                 {h}
               </h2>

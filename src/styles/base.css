@@ -31,13 +31,9 @@
   [id] { scroll-margin-top: 6rem; }
 }
 
-/* One letter-spacing for every heading. Outside any layer and !important so it also beats
+/* No extra letter spacing anywhere. Outside any layer and !important so it also beats
    text-* and tracking-* utilities and the eComSuite case study's own stylesheet. */
-h1, h2, h3, h4, h5, h6 { letter-spacing: -2px !important; }
-/* text-display and text-h1 reach their full 48px from this width up */
-@media (width >= 867px) {
-  :is(h1, h2):is(.text-display, .text-h1) { letter-spacing: -3px !important; }
-}
+*, *::before, *::after { letter-spacing: 0 !important; }
 
 @utility container-page {
   margin-inline: auto;

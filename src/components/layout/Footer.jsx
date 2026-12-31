@@ -32,7 +32,7 @@ export default function Footer() {
           <div className="grid gap-12 lg:grid-cols-12">
             {/* Call to action */}
             <div className="lg:col-span-5">
-              <h2 className="font-display text-[1.75rem] font-semibold leading-tight !tracking-[-1px]">Currently accepting the right role</h2>
+              <h2 className="font-display text-[1.75rem] font-semibold leading-tight">Currently accepting the right role</h2>
               <p className="mt-3 max-w-sm text-lead text-grey-500">
                 I’m currently looking for full-time Product Designer roles in Bangalore or remote. If your team cares about clear flows, scalable systems, and shipping cleanly, send a note.
               </p>
