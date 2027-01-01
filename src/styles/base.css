@@ -35,7 +35,11 @@
    text-* and tracking-* utilities and the eComSuite case study's own stylesheet. */
 *, *::before, *::after { letter-spacing: 0 !important; }
 
-/* The one exception: page and section headings are tightened where they reach 48px (867px and wider) */
+/* The one exception: page and section headings are tightened, -3px where they reach 48px (867px
+   and wider) and -1px where they are smaller */
+@media (max-width: 866.98px) {
+  .text-display, .text-display *, .text-h1, .text-h1 * { letter-spacing: -1px !important; }
+}
 @media (min-width: 867px) {
   .text-display, .text-display *, .text-h1, .text-h1 * { letter-spacing: -3px !important; }
 }
