@@ -11,7 +11,7 @@ const links = [
 ]
 
 // Floating pill nav: frosted white with a soft shadow; the current page sits in its own raised pill.
-// The header stays 70px tall, which the home page section stack relies on.
+// It sits 28px from the top on desktop and 16px on phones, where space is tighter.
 export default function Nav() {
   const [open, setOpen] = useState(false)
   const location = useLocation()
@@ -20,7 +20,7 @@ export default function Nav() {
   const current = (l) => location.pathname === l.page || (l.page !== '/' && location.pathname.startsWith(`${l.page}/`))
 
   return (
-    <header className="site-nav sticky top-0 z-50 h-17.5 pt-4">
+    <header className="site-nav sticky top-0 z-50 h-17.5 pt-4 md:h-21 md:pt-7">
       <div className="container-page">
         <div className={`mx-auto border border-white/60 bg-white/80 pl-1.5 pr-1.5 md:w-fit shadow-[inset_0_1px_0_rgb(255_255_255/0.8),0_0_0_1px_rgb(15_23_42/0.07),0_8px_24px_-16px_rgb(15_23_42/0.18)] backdrop-blur-xl backdrop-saturate-180 ${open ? 'rounded-3xl' : 'rounded-full'}`}>
         <nav className="flex h-12.5 items-center justify-between gap-6 md:justify-center md:gap-5" aria-label="Main">
