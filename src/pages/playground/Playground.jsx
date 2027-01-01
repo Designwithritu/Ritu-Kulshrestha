@@ -1,9 +1,10 @@
-import { ArrowUpRight, ChevronLeft, Construction, Images, Lightbulb, Tag } from 'lucide-react'
+import { ArrowUpRight, ChevronLeft, Construction, Lightbulb, Tag } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import ProjectCard from '@/components/work/ProjectCard'
 import ContactCTA from '@/components/sections/ContactCTA'
-import Img from '@/components/ui/Img'
 import usePageMeta from '@/hooks/usePageMeta'
 import { ideas } from '@/data/playground'
+import { playgroundCases } from '@/data/playgroundCases'
 import { getProject } from '@/data/projects'
 
 // Pastel card tints, matching the sticky notes on the About canvas.
@@ -31,19 +32,18 @@ export default function Playground() {
         </p>
       </header>
 
-      <section aria-labelledby="visual-title" className="container-page pb-10">
-        <Link to="/playground/visual-design" className="group grid overflow-hidden rounded-3xl border border-line bg-paper-2 md:grid-cols-2">
-          <Img k={visual.card} alt="" sizes="(min-width: 768px) 50vw, 100vw" className="aspect-[4/3] w-full object-cover" />
-          <div className="self-center p-6 md:p-10">
-            <p className="eyebrow">
-              <Images aria-hidden="true" />
-              Gallery
-            </p>
-            <h2 id="visual-title" className="mt-3 text-h2 font-semibold">{visual.name}</h2>
-            <p className="mt-2 text-muted">{visual.cardLine}</p>
-            <p className="link chevron mt-4">See the gallery</p>
-          </div>
-        </Link>
+      <section aria-labelledby="cases-title" className="container-page pb-10">
+        <h2 id="cases-title" className="text-h2 font-semibold">Projects</h2>
+        <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {playgroundCases.map((c) => (
+            <li key={c.slug} className="flex">
+              <ProjectCard project={c} base="/playground" className="w-full" />
+            </li>
+          ))}
+          <li className="flex">
+            <ProjectCard project={visual} base="/playground" className="w-full" />
+          </li>
+        </ul>
       </section>
 
       <section aria-label="Ideas" className="container-page pb-14 md:pb-20">

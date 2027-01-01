@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.png">
+<title>LearnOS | Organization Performance Dashboard (prototype)</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --p: #3924db; --soft: #ebe9fb; --bg: #f6f6f8; --line: #e2e8f0; --ink: #0f172a; --mute: #64748b; --good: #15803d; --warn: #b45309; --bad: #b91c1c; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body { font: 14px/1.5 'Plus Jakarta Sans', system-ui, sans-serif; color: var(--ink); background: var(--bg); overflow: hidden; }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; border: 0; background: none; }
+  :focus-visible { outline: 2px solid var(--p); outline-offset: 2px; }
+  [hidden] { display: none !important; }
+  svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .app { display: flex; height: 100%; }
+
+  aside.side { width: 220px; flex: none; display: flex; flex-direction: column; background: #fff; border-right: 1px solid var(--line); height: 100%; overflow-y: auto; }
+  .logo { display: flex; align-items: center; gap: 10px; padding: 20px; font-size: 18px; font-weight: 700; }
+  .mark { width: 30px; height: 30px; border-radius: 9px; background: var(--p); color: #fff; display: grid; place-items: center; }
+  nav { flex: 1; padding: 0 12px; }
+  .label { font-size: 11px; font-weight: 700; color: var(--mute); text-transform: uppercase; letter-spacing: .08em; }
+  nav .label { padding: 8px 12px; }
+  nav button { display: flex; width: 100%; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 12px; color: #475569; font-weight: 500; text-align: left; }
+  nav button:hover { background: #f4f3fd; color: var(--p); }
+  nav button[aria-current] { background: var(--soft); color: var(--p); font-weight: 700; }
+  .me { margin: 12px; padding: 8px; display: flex; align-items: center; gap: 10px; background: #f8fafc; border-radius: 12px; }
+  .avatar { width: 36px; height: 36px; border-radius: 50%; background: #2f5d57; color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 13px; flex: none; }
+  .me small { display: block; color: var(--mute); }
+
+  main { flex: 1; min-width: 0; overflow-y: auto; }
+  header { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 24px; background: #fff; border-bottom: 1px solid var(--line); }
+  .live { display: flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 700; color: var(--good); text-transform: uppercase; letter-spacing: .12em; }
+  .live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #22c55e; }
+  h1 { font-size: 20px; line-height: 1.3; }
+  .tools { display: flex; align-items: center; gap: 10px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; border: 2px solid var(--p); color: var(--p); font-weight: 700; white-space: nowrap; }
+  .btn:hover { background: #f4f3fd; }
+  .btn.fill { background: var(--p); color: #fff; }
+  .btn.fill:hover { background: #2d1cb5; }
+  .btn:disabled { opacity: .55; cursor: default; }
+  .icon { position: relative; width: 38px; height: 38px; border-radius: 12px; background: #f1f5f9; color: var(--mute); display: grid; place-items: center; }
+  .icon .dot { position: absolute; top: 8px; right: 9px; width: 8px; height: 8px; border-radius: 50%; background: #dc2626; }
+  .content { padding: 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  h2 { font-size: 16px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 1px 2px rgb(15 23 42 / .05); }
+  .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 12px; }
+  .kpi { padding: 18px; display: flex; flex-direction: column; gap: 10px; text-align: left; }
+  .kpi .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: flex-start; color: var(--mute); font-weight: 600; }
+  .kpi b { font-size: 28px; line-height: 1.2; }
+  .kpi b span { font-size: 16px; color: var(--mute); }
+  button.kpi:hover, button.kpi[aria-pressed="true"] { border-color: var(--p); }
+  .chip { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .Healthy { background: #dcfce7; color: var(--good); }
+  .Watchlist { background: #fef3c7; color: var(--warn); }
+  .AtRisk { background: #fee2e2; color: var(--bad); }
+  .bar { height: 7px; border-radius: 99px; background: #f1f5f9; overflow: hidden; margin-top: auto; }
+  .bar i { display: block; height: 100%; background: var(--p); }
+
+  .board { overflow: hidden; }
+  .board > .row, .actions { padding: 16px 20px; border-bottom: 1px solid #f1f5f9; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; background: #fbfcfd; }
+  .link { display: inline-flex; align-items: center; gap: 6px; color: var(--p); font-weight: 700; }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; min-width: 620px; }
+  th, td { padding: 13px 20px; text-align: left; border-bottom: 1px solid #f1f5f9; white-space: nowrap; }
+  th { background: #f8fafc; font-size: 11px; color: var(--mute); text-transform: uppercase; letter-spacing: .06em; }
+  tbody tr.dept:hover, tbody tr.dept[data-open] { background: #f6f5fe; }
+  td button { font-weight: 700; }
+  td .score { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+  td .bar { width: 90px; margin: 0; }
+  .up { color: var(--good); font-weight: 700; }
+  .down { color: var(--bad); font-weight: 700; }
+  .detail td { background: #f6f5fe; white-space: normal; color: #334155; }
+
+  .trend { padding: 24px; }
+  .trend p { color: var(--mute); }
+  .growth { background: #f4f3fd; color: var(--p); padding: 6px 12px; border-radius: 12px; font-weight: 700; }
+  .chart { margin-top: 20px; position: relative; }
+  .chart svg { display: block; width: 100%; height: auto; }
+  .chart text { font-size: 11px; font-weight: 700; fill: var(--mute); }
+  .point { cursor: pointer; }
+  .tip { position: absolute; transform: translate(-50%, -130%); background: var(--ink); color: #fff; padding: 4px 10px; border-radius: 8px; font-size: 12px; white-space: nowrap; pointer-events: none; }
+
+  .panel { position: fixed; top: 0; right: 0; bottom: 0; width: 360px; max-width: 100%; background: #fff; border-left: 1px solid var(--line); box-shadow: -12px 0 32px rgb(15 23 42 / .14); z-index: 5; display: flex; flex-direction: column; }
+  .panel[hidden], .tip[hidden], .toast[hidden] { display: none; }
+  .panel > .row { padding: 16px 20px; border-bottom: 1px solid var(--line); flex-wrap: nowrap; }
+  .body { flex: 1; overflow-y: auto; padding: 18px 20px; display: grid; gap: 18px; align-content: start; }
+  .body .label { margin-bottom: 8px; }
+  .box { background: #f4f3fd; border-radius: 14px; padding: 12px 14px; }
+  .risk { padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 8px; border-left: 4px solid var(--warn); }
+  .risk.high { border-left-color: var(--bad); }
+  .risk.info { border-left-color: #2563eb; }
+  .risk small { display: block; color: var(--mute); }
+  .msg { background: #f1f5f9; border-radius: 14px; padding: 10px 14px; margin-bottom: 8px; }
+  .msg.you { background: var(--p); color: #fff; margin-left: 40px; }
+  form { display: flex; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--line); }
+  input { flex: 1; min-width: 0; padding: 9px 14px; border: 1px solid var(--line); border-radius: 999px; }
+  .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 9; background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 999px; font-weight: 600; max-width: 90%; text-align: center; }
+  .menu { position: absolute; right: 24px; top: 66px; width: 280px; padding: 8px; z-index: 4; }
+  .menu[hidden] { display: none; }
+  .menu p { padding: 10px; border-bottom: 1px solid #f1f5f9; }
+
+  @media (max-width: 980px) {
+    .side { display: none !important; }
+    .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .kpi { padding: 14px; }
+    .kpi .top { flex-wrap: wrap; }
+    header { flex-wrap: wrap; padding: 12px 16px; }
+    h1 { font-size: 16px; }
+    .content { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M10 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM18 14l1 2.500 2.500 1-2.500 1-1 2.500-1-2.500-2.500-1 2.500-1z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h6v8H4zM14 4h6v5h-6zM14 13h6v7h-6zM4 16h6v4H4z"/></symbol>
+  <symbol id="i-bars" viewBox="0 0 24 24"><path d="M5 20v-8M12 20V4M19 20v-6"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V4h10v17M14 9h6v12M2 21h20M8 8h2M8 12h2M8 16h2"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 16v-4M12 16V8M16 16v-6"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0112 0v6l2 1H4zM10 21h4"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+</svg>
+
+<div class="app">
+  <aside class="side">
+    <div class="logo"><span class="mark"><svg class="i"><use href="#i-spark"/></svg></span>LearnOS</div>
+    <nav aria-label="Dashboard">
+      <div class="label">General</div>
+      <button data-nav="soon"><svg class="i"><use href="#i-grid"/></svg>LearnOS</button>
+      <button data-nav="top" aria-current="page"><svg class="i"><use href="#i-bars"/></svg>Org Overview</button>
+      <button data-nav="board"><svg class="i"><use href="#i-building"/></svg>Departments</button>
+      <button data-nav="soon"><svg class="i"><use href="#i-map"/></svg>Learning Paths</button>
+      <button data-nav="trend"><svg class="i"><use href="#i-chart"/></svg>Analytics</button>
+      <button data-nav="alerts"><svg class="i"><use href="#i-bell"/></svg>Alerts</button>
+    </nav>
+    <div class="me"><span class="avatar">SK</span><div><b>Sarah Kul</b><small>Admin Account</small></div></div>
+  </aside>
+
+  <main id="top">
+    <header>
+      <div>
+        <div class="live">Live status indicator</div>
+        <h1>Organization-Level Performance Overview</h1>
+      </div>
+      <div class="tools">
+        <button class="btn fill" id="openAdvisor" aria-expanded="false" aria-controls="advisor">AI Advisor <svg class="i"><use href="#i-spark"/></svg></button>
+        <button class="icon" id="bell" aria-label="Notifications, 3 unread" aria-expanded="false"><svg class="i"><use href="#i-bell"/></svg><span class="dot"></span></button>
+        <span class="avatar" role="img" aria-label="Sarah Kul">SK</span>
+      </div>
+    </header>
+    <div class="card menu" id="menu" hidden></div>
+
+    <div class="content">
+      <section aria-labelledby="h-snap">
+        <div class="row"><h2 id="h-snap">Executive Health Snapshot</h2><span style="color:var(--mute);font-style:italic">Last updated 2 mins ago</span></div>
+        <div class="kpis">
+          <div class="card kpi"><div class="top">Roadmap Effectiveness <span class="chip AtRisk">-4 pts</span></div><b>74 <span>/100</span></b><div class="bar"><i style="width:74%"></i></div></div>
+          <div class="card kpi"><div class="top">Active Learners <span class="chip Healthy">+3%</span></div><b>82%</b><div class="bar"><i style="width:82%"></i></div></div>
+          <button class="card kpi" id="riskCard" aria-pressed="false"><span class="top">Departments at Risk <span class="chip Watchlist">Watchlist</span></span><b id="riskCount"></b><small id="riskNames" style="color:var(--mute);margin-top:auto"></small></button>
+          <div class="card kpi"><div class="top">Skill Progression <span class="chip AtRisk">-14% vs target</span></div><b>71%</b><div class="bar"><i style="width:71%;opacity:.35"></i></div></div>
+        </div>
+      </section>
+
+      <section class="card board" id="board" aria-labelledby="h-board">
+        <div class="row"><h2 id="h-board">Department Performance Board</h2><button class="link" id="export">Export Report <svg class="i"><use href="#i-down"/></svg></button></div>
+        <div class="actions">
+          <span class="label">Interventions:</span>
+          <button class="btn" data-act="Department review triggered for {names}.">Trigger Department Review</button>
+          <button class="btn" data-act="Organisation-level reminder sent to all 6 departments.">Send Org-Level Reminder</button>
+          <button class="btn fill" data-act="Nudge sent to at-risk learners in {names}.">Nudge At-Risk Learners</button>
+          <button class="link" id="showAll" hidden>Show all departments</button>
+        </div>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Department</th><th>Overall score</th><th>Trend (7d)</th><th>Engagement %</th><th>Skill prog %</th><th>Status</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card trend" id="trend" aria-labelledby="h-trend">
+        <div class="row">
+          <div><h2 id="h-trend">Effectiveness Trend Post-Intervention</h2><p>Growth tracking following Q3 strategy rollout</p></div>
+          <span class="growth">+12 pts Total Growth</span>
+        </div>
+        <div class="chart" id="chart"><div class="tip" id="tip" hidden></div></div>
+        <p id="simNote" hidden>Dashed line: illustrative simulation, not a forecast from real data.</p>
+      </section>
+    </div>
+  </main>
+</div>
+
+<aside class="panel" id="advisor" aria-label="AI Advisor" hidden>
+  <div class="row"><h2 style="display:flex;gap:8px;align-items:center"><svg class="i" style="color:var(--p)"><use href="#i-spark"/></svg>AI Advisor</h2><button class="icon" id="closeAdvisor" aria-label="Close AI Advisor"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="body" id="advisorBody">
+    <div><div class="label">Context summary</div><p class="box">Quarterly engagement has peaked at <b>84% (+12%)</b>. However, critical technical skill gaps are emerging in Mid-Level Management across APAC and EMEA regions, specifically in Cloud Governance and Agile Leadership modules.</p></div>
+    <div><div class="label">Top risks</div>
+      <div class="risk high"><b>DevOps Mastery Module</b><small>45% drop-off rate in final assessment.</small></div>
+      <div class="risk"><b>Product Design Team</b><small>Stalled progress in "Advanced UI" curriculum.</small></div>
+      <div class="risk info"><b>Compliance Training</b><small>Renewal deadline approaching for 120 users.</small></div>
+    </div>
+    <div><div class="label">Recommendation</div><p style="margin-bottom:10px">Deploy a targeted 2-week "Fast-Track Leadership" workshop for the EMEA management tier to bridge the current communication gap.</p><button class="btn fill" id="simulate" style="width:100%;justify-content:center">Simulate Impact</button></div>
+    <div><div class="label">Consult AI</div><div id="chat" aria-live="polite"><p class="msg">I've analyzed the skill gap data. Would you like to see how the leadership workshop will impact team velocity?</p></div></div>
+  </div>
+  <form id="ask"><input id="question" aria-label="Ask a follow-up question" placeholder="Ask follow-up question..." autocomplete="off"><button class="btn fill">Send</button></form>
+</aside>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+  const $ = (id) => document.getElementById(id)
+  // name, score, 7-day trend, engagement, skill progression, status, note
+  const depts = [
+    ['Engineering', 92, 2.4, 96, 88, 'Healthy', 'Strong engagement and skill growth. Keep the current roadmap.'],
+    ['Marketing', 84, 1.1, 79, 82, 'Healthy', 'Steady progress. Watch engagement, which trails skill growth.'],
+    ['Sales', 78, -0.8, 88, 72, 'Watchlist', 'Engaged, but skills are not rising as fast. Add applied assessments.'],
+    ['Operations', 62, -3.2, 65, 59, 'At Risk', 'Lowest score and falling. Review the roadmap with the department lead.'],
+    ['Finance', 68, 0.4, 71, 64, 'Watchlist', 'Slight recovery. Schedule coaching and protect learning time.'],
+    ['HR', 71, 1.5, 82, 70, 'Watchlist', 'Improving. Keep monitoring until skill progression catches up.'],
+  ]
+  // The risk card is counted from the table so the two always agree
+  const atRisk = depts.filter((d) => d[5] !== 'Healthy')
+  const names = atRisk.map((d) => d[0]).join(', ')
+  $('riskCount').innerHTML = `${atRisk.length} <span>of ${depts.length}</span>`
+  $('riskNames').textContent = names
+
+  let onlyRisk = false
+  let open = null
+  function drawRows() {
+    $('rows').innerHTML = (onlyRisk ? atRisk : depts).map(([n, s, t, e, k, st, note]) => `
+      <tr class="dept" data-name="${n}" ${open === n ? 'data-open' : ''}>
+        <td><button aria-expanded="${open === n}">${n}</button></td>
+        <td><div class="score">${s}<div class="bar"><i style="width:${s}%"></i></div></div></td>
+        <td class="${t < 0 ? 'down' : 'up'}">${t < 0 ? '↘' : '↗ +'}${t}</td>
+        <td>${e}%</td><td>${k}%</td>
+        <td><span class="chip ${st.replace(' ', '')}">${st}</span></td>
+      </tr>${open === n ? `<tr class="detail"><td colspan="6">${note}</td></tr>` : ''}`).join('')
+  }
+  $('rows').addEventListener('click', (e) => {
+    const row = e.target.closest('tr.dept')
+    if (!row) return
+    open = open === row.dataset.name ? null : row.dataset.name
+    drawRows()
+    $('rows').querySelector(`[data-name="${row.dataset.name}"] button`).focus({ preventScroll: true })
+  })
+  function filterRisk(on) {
+    onlyRisk = on
+    $('riskCard').setAttribute('aria-pressed', on)
+    $('showAll').hidden = !on
+    drawRows()
+  }
+  $('riskCard').onclick = () => { filterRisk(!onlyRisk); goTo('board') }
+  $('showAll').onclick = () => filterRisk(false)
+  drawRows()
+
+  let timer
+  function toast(text) {
+    $('toast').textContent = text
+    $('toast').hidden = false
+    clearTimeout(timer)
+    timer = setTimeout(() => ($('toast').hidden = true), 3500)
+  }
+  document.querySelectorAll('[data-act]').forEach((b) => (b.onclick = () => {
+    toast(b.dataset.act.replace('{names}', names))
+    b.disabled = true
+    setTimeout(() => (b.disabled = false), 3500)
+  }))
+
+  $('export').onclick = () => {
+    const csv = [['Department', 'Score', 'Trend 7d', 'Engagement %', 'Skill progression %', 'Status'], ...depts.map((d) => d.slice(0, 6))].map((r) => r.join(',')).join('\n')
+    const a = document.createElement('a')
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }))
+    a.download = 'learnos-department-report.csv'
+    a.click()
+    URL.revokeObjectURL(a.href)
+    toast('Report downloaded as CSV.')
+  }
+
+  // Scroll only the dashboard, never the page that embeds it
+  function goTo(id) {
+    const main = $('top')
+    const top = id === 'top' ? 0 : $(id).getBoundingClientRect().top - main.getBoundingClientRect().top + main.scrollTop - main.querySelector('header').offsetHeight - 16
+    main.scrollTo({ top, behavior: 'smooth' })
+  }
+  function toggleAlerts(show = $('menu').hidden) {
+    $('menu').innerHTML = atRisk.slice(0, 3).map((d) => `<p><span class="chip ${d[5].replace(' ', '')}">${d[5]}</span><br><b>${d[0]}</b>: score ${d[1]}</p>`).join('')
+    $('menu').hidden = !show
+    $('bell').setAttribute('aria-expanded', show)
+    if (show) $('bell').querySelector('.dot')?.remove()
+    if (show) $('bell').setAttribute('aria-label', 'Notifications')
+  }
+  $('bell').onclick = () => toggleAlerts()
+  document.querySelectorAll('[data-nav]').forEach((b) => (b.onclick = () => {
+    const to = b.dataset.nav
+    if (to === 'soon') return toast(`${b.textContent.trim()} is not part of this prototype.`)
+    if (to === 'alerts') return toggleAlerts()
+    document.querySelector('[aria-current]').removeAttribute('aria-current')
+    b.setAttribute('aria-current', 'page')
+    goTo(to)
+  }))
+
+  function advisor(show) {
+    $('advisor').hidden = !show
+    $('openAdvisor').setAttribute('aria-expanded', show)
+    ;(show ? $('closeAdvisor') : $('openAdvisor')).focus({ preventScroll: true })
+  }
+  $('openAdvisor').onclick = () => advisor($('advisor').hidden)
+  $('closeAdvisor').onclick = () => advisor(false)
+  addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return
+    if (!$('advisor').hidden) advisor(false)
+    toggleAlerts(false)
+  })
+
+  // Chart: drawn inside its own viewBox so the line can't leave the card
+  const scores = [62, 65, 68, 70, 70, 72, 74]
+  const x = (i) => 30 + i * 100
+  const y = (v) => 190 - (v - 60) * 8
+  let simulated = false
+  function drawChart() {
+    const line = scores.map((v, i) => `${i ? 'L' : 'M'}${x(i)} ${y(v)}`).join(' ')
+    const width = simulated ? 860 : 660
+    $('chart').querySelector('svg')?.remove()
+    $('chart').insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 ${width} 230" role="img" aria-label="Effectiveness score rose from 62 in week 1 to 74 in week 7">
+      ${[30, 80, 130, 180].map((g) => `<path d="M0 ${g}H${width}" stroke="#f1f5f9"/>`).join('')}
+      <path d="${line} L${x(6)} 200 L${x(0)} 200Z" fill="#3924db" opacity=".07"/>
+      <path d="${line}" fill="none" stroke="#3924db" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+      ${simulated ? `<path d="M${x(6)} ${y(74)} L${x(7)} ${y(76)} L${x(8)} ${y(79)}" fill="none" stroke="#3924db" stroke-width="3" stroke-dasharray="6 7"/><text x="${x(8)}" y="220" text-anchor="middle">+2 weeks</text><text x="${x(8)}" y="${y(79) - 10}" text-anchor="middle">79</text>` : ''}
+      ${scores.map((v, i) => `<circle class="point" tabindex="0" cx="${x(i)}" cy="${y(v)}" r="6" fill="${i === 6 ? '#3924db' : '#fff'}" stroke="#3924db" stroke-width="2.5" data-tip="Week ${i + 1}: ${v}/100"/><text x="${x(i)}" y="220" text-anchor="middle">${i === 6 ? 'Now (W7)' : `Week ${i + 1}`}</text>`).join('')}
+    </svg>`)
+  }
+  function showTip(e) {
+    const p = e.target.closest('.point')
+    if (!p) return
+    const a = p.getBoundingClientRect(), b = $('chart').getBoundingClientRect()
+    $('tip').textContent = p.dataset.tip
+    $('tip').style.left = `${Math.min(Math.max(a.left - b.left + a.width / 2, 45), b.width - 45)}px`
+    $('tip').style.top = `${a.top - b.top}px`
+    $('tip').hidden = false
+  }
+  for (const type of ['pointerover', 'focusin', 'click']) $('chart').addEventListener(type, showTip)
+  for (const type of ['pointerout', 'focusout']) $('chart').addEventListener(type, () => ($('tip').hidden = true))
+  drawChart()
+
+  $('simulate').onclick = () => {
+    simulated = !simulated
+    drawChart()
+    $('simNote').hidden = !simulated
+    $('simulate').textContent = simulated ? 'Clear simulation' : 'Simulate Impact'
+    if (!simulated) return
+    toast('Simulation added to the trend chart.')
+    advisor(false) // so the panel doesn't cover the simulated line
+    goTo('trend')
+  }
+
+  $('ask').onsubmit = (e) => {
+    e.preventDefault()
+    const q = $('question').value.trim()
+    if (!q) return
+    const say = (text, you) => {
+      const p = document.createElement('p')
+      p.className = `msg${you ? ' you' : ''}`
+      p.textContent = text
+      $('chat').append(p)
+      $('advisorBody').scrollTop = $('advisorBody').scrollHeight
+    }
+    say(q, true)
+    $('question').value = ''
+    const found = depts.find((d) => q.toLowerCase().includes(d[0].toLowerCase()))
+    setTimeout(() => say(found ? `${found[0]}: score ${found[1]}, ${found[5]}. ${found[6]}` : 'This prototype gives sample answers. Ask about a department, for example "How is Operations doing?"'), 500)
+  }
+</script>
+</body>
+</html>

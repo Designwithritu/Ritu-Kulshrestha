@@ -3,7 +3,7 @@ import Img from '@/components/ui/Img'
 
 // Work card: inset image on top, title + one-line pitch below.
 // Every card uses the same image height so nothing dominates the grid.
-export default function ProjectCard({ project, className = '' }) {
+export default function ProjectCard({ project, base = '/work', className = '' }) {
   const body = (
     <div className="flex h-full flex-col rounded-card border border-line bg-white p-4 transition-colors md:p-5 group-hover:border-mint-edge">
       <div className="h-44 overflow-hidden rounded-xl border border-line bg-paper-2 lg:h-48">
@@ -23,7 +23,7 @@ export default function ProjectCard({ project, className = '' }) {
 
   const cls = `group block rounded-card ${className}`
   return (
-    <Link to={`/work/${project.slug}`} className={cls}>
+    <Link to={`${base}/${project.slug}`} className={cls}>
       {body}
     </Link>
   )

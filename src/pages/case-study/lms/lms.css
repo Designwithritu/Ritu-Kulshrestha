@@ -1,0 +1,9 @@
+/* Added on top of ecomsuite.css, so both case studies share one format. LearnOS accent colour, plus the embedded prototype. */
+:root{--p:#3924db;--p7:#2d1cb5}
+.embed{height:540px;overflow:hidden}
+.embed iframe{display:block;width:100%;height:100%;border:0}
+@media(min-width:900px){.embed iframe{width:133.333%;height:133.333%;transform:scale(.75);transform-origin:top left}}
+.pcap a{color:var(--p7)}
+.small{color:var(--mute);font-size:13px;margin-top:10px}
+.win.narrow{max-width:420px}
+.road li b:last-child{margin:0}

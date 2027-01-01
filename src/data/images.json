@@ -340,5 +340,83 @@
     "height": 1800,
     "src": "/img/ecom-suite/15-cover-960.webp",
     "srcset": "/img/ecom-suite/15-cover-480.webp 480w, /img/ecom-suite/15-cover-960.webp 960w, /img/ecom-suite/15-cover-1600.webp 1600w, /img/ecom-suite/15-cover-2400.webp 2400w"
+  },
+  "spice-devis/00-card": {
+    "width": 1070,
+    "height": 640,
+    "src": "/img/spice-devis/00-card-960.webp",
+    "srcset": "/img/spice-devis/00-card-480.webp 480w, /img/spice-devis/00-card-960.webp 960w"
+  },
+  "spice-devis/01-cover": {
+    "width": 1600,
+    "height": 1206,
+    "src": "/img/spice-devis/01-cover-960.webp",
+    "srcset": "/img/spice-devis/01-cover-480.webp 480w, /img/spice-devis/01-cover-960.webp 960w, /img/spice-devis/01-cover-1600.webp 1600w"
+  },
+  "spice-devis/02-brand": {
+    "width": 1600,
+    "height": 1222,
+    "src": "/img/spice-devis/02-brand-960.webp",
+    "srcset": "/img/spice-devis/02-brand-480.webp 480w, /img/spice-devis/02-brand-960.webp 960w, /img/spice-devis/02-brand-1600.webp 1600w"
+  },
+  "spice-devis/03-shop": {
+    "width": 1600,
+    "height": 1743,
+    "src": "/img/spice-devis/03-shop-960.webp",
+    "srcset": "/img/spice-devis/03-shop-480.webp 480w, /img/spice-devis/03-shop-960.webp 960w, /img/spice-devis/03-shop-1600.webp 1600w"
+  },
+  "spice-devis/04-product": {
+    "width": 1600,
+    "height": 1191,
+    "src": "/img/spice-devis/04-product-960.webp",
+    "srcset": "/img/spice-devis/04-product-480.webp 480w, /img/spice-devis/04-product-960.webp 960w, /img/spice-devis/04-product-1600.webp 1600w"
+  },
+  "spice-devis/05-extras": {
+    "width": 1600,
+    "height": 1734,
+    "src": "/img/spice-devis/05-extras-960.webp",
+    "srcset": "/img/spice-devis/05-extras-480.webp 480w, /img/spice-devis/05-extras-960.webp 960w, /img/spice-devis/05-extras-1600.webp 1600w"
+  },
+  "gubbachhi/00-card": {
+    "width": 1600,
+    "height": 1108,
+    "src": "/img/gubbachhi/00-card-960.webp",
+    "srcset": "/img/gubbachhi/00-card-480.webp 480w, /img/gubbachhi/00-card-960.webp 960w, /img/gubbachhi/00-card-1600.webp 1600w"
+  },
+  "gubbachhi/01-cover": {
+    "width": 1600,
+    "height": 2208,
+    "src": "/img/gubbachhi/01-cover-960.webp",
+    "srcset": "/img/gubbachhi/01-cover-480.webp 480w, /img/gubbachhi/01-cover-960.webp 960w, /img/gubbachhi/01-cover-1600.webp 1600w"
+  },
+  "gubbachhi/02-process": {
+    "width": 1600,
+    "height": 784,
+    "src": "/img/gubbachhi/02-process-960.webp",
+    "srcset": "/img/gubbachhi/02-process-480.webp 480w, /img/gubbachhi/02-process-960.webp 960w, /img/gubbachhi/02-process-1600.webp 1600w"
+  },
+  "gubbachhi/03-brand": {
+    "width": 1600,
+    "height": 2602,
+    "src": "/img/gubbachhi/03-brand-960.webp",
+    "srcset": "/img/gubbachhi/03-brand-480.webp 480w, /img/gubbachhi/03-brand-960.webp 960w, /img/gubbachhi/03-brand-1600.webp 1600w"
+  },
+  "gubbachhi/04-audience": {
+    "width": 1600,
+    "height": 1984,
+    "src": "/img/gubbachhi/04-audience-960.webp",
+    "srcset": "/img/gubbachhi/04-audience-480.webp 480w, /img/gubbachhi/04-audience-960.webp 960w, /img/gubbachhi/04-audience-1600.webp 1600w"
+  },
+  "gubbachhi/05-screens": {
+    "width": 1600,
+    "height": 1571,
+    "src": "/img/gubbachhi/05-screens-960.webp",
+    "srcset": "/img/gubbachhi/05-screens-480.webp 480w, /img/gubbachhi/05-screens-960.webp 960w, /img/gubbachhi/05-screens-1600.webp 1600w"
+  },
+  "gubbachhi/06-screen-detail": {
+    "width": 1600,
+    "height": 1050,
+    "src": "/img/gubbachhi/06-screen-detail-960.webp",
+    "srcset": "/img/gubbachhi/06-screen-detail-480.webp 480w, /img/gubbachhi/06-screen-detail-960.webp 960w, /img/gubbachhi/06-screen-detail-1600.webp 1600w"
   }
 }

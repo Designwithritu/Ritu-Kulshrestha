@@ -45,7 +45,8 @@
   .nav-tab { @apply relative inline-flex items-center gap-2 px-4 py-2 text-[0.9375rem] font-semibold text-teal-800; }
   .nav-tab::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: var(--color-teal-800); opacity: 0; transition: opacity 0.15s; }
   .nav-tab:hover::after,
-  .nav-tab[aria-current="page"]::after { opacity: 1; }
+  .nav-tab[aria-current="page"]::after,
+  .nav-tab[aria-pressed="true"]::after { opacity: 1; }
   /* Text field: grey fill at rest, white with a teal border when focused */
   .field { @apply mt-1 w-full rounded-lg border border-line bg-paper-2 px-3.5 py-2 text-[0.9375rem] font-normal text-ink transition-colors duration-150 placeholder:text-grey-500 hover:border-grey-500 focus:border-teal-700 focus:bg-white; }
   .field:focus-visible { outline: none; }
@@ -96,3 +97,7 @@
 @utility bg-mint-gradient {
   background-image: var(--gradient-mint);
 }
+
+/* A case study set in one narrow centred column, the width of its prototype window.
+   Left outside a layer so it overrides the container-page utility. */
+.case-centered > .container-page { max-width: 60rem; }

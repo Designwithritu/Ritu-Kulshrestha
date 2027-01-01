@@ -234,6 +234,7 @@ export const projects = [
   },
 
   // ─── PRODUCT THINKING ─────────────────────────────────────────
+  // Visual layout: one line per section, then cards, steps or screens.
   {
     slug: 'ai-learning-platform',
     category: 'product',
@@ -244,6 +245,8 @@ export const projects = [
     hero: 'ai-learning-platform/02-cover',
     heroAlt: 'LearnOS AI Advisor: a context summary, top risks, a recommendation and follow-up chat over the performance dashboard.',
     cardPosition: 'object-top',
+    showHero: true,
+    centered: true,
     meta: [
       ['Product', 'LearnOS, enterprise LMS concept'],
       ['Role', 'Product Designer'],
@@ -251,92 +254,79 @@ export const projects = [
       ['Platform', 'Web dashboard'],
       ['Tools', 'Figma, Miro, sketchbooks'],
     ],
+    links: [{ label: 'View on Behance', href: 'https://www.behance.net/gallery/255658687/AI-Powered-Hyper-Personalized-LMS' }],
     tldr: {
-      problem: 'L&D managers in organisations of 1,000 to 20,000 employees could not see whether AI-personalised learning paths were working, or where teams were dropping off.',
-      approach: 'Mapped drop-off scenarios and jobs to be done, designed a closed loop from signals to intervention, then structured the information architecture around four organisation levels.',
-      result: 'A dashboard concept with health scores by department, interventions up front and an AI Advisor that turns a trend into a recommended next step.',
+      problem: 'Leaders couldn’t see if AI learning paths worked, or where teams dropped off.',
+      approach: 'Mapped drop-off scenarios, designed a signal-to-action loop and structured it across four levels.',
+      result: 'A dashboard concept with department health scores, interventions up front and an AI Advisor.',
     },
     sections: [
       {
-        heading: 'Leaders couldn’t see if it worked',
-        body: [
-          'Without central performance tracking, managers could not easily tell whether personalised roadmaps were driving results, pinpoint team-level drop-offs or spot skill gaps early enough to act.',
-          'A drop-off costs twice: learners progress less, and the learning path is less effective.',
-        ],
-      },
-      {
         heading: 'Four ways learners drop off',
-        body: ['A low number alone does not say what to do, so I paired each signal with a likely cause and an action.'],
-        bullets: [
-          'Mid-module spike (38% drop at module 3): content friction. Flag the module and audit its design.',
-          'Inactive for over 30 days (12% of learners): motivation or time. Nudge the manager and schedule a coaching check-in.',
-          '92% completion, little skill growth: surface-level engagement. Add applied, scenario-based assessments.',
-          'One team down 9% while others hold: a manager enablement gap. Escalate and align learning priorities.',
+        lead: 'A low number doesn’t say what to do, so every signal gets a cause and an action.',
+        cards: [
+          { stat: '38%', label: 'drop at module 3', title: 'Content friction', text: 'Flag and audit the module.', tags: ['Structural'] },
+          { stat: '12%', label: 'inactive 30+ days', title: 'Motivation or time', text: 'Nudge the manager, book coaching.', tags: ['Behavioural'] },
+          { stat: '92%', label: 'completion, little skill growth', title: 'Surface engagement', text: 'Add scenario-based assessments.', tags: ['Assessment weakness'] },
+          { stat: '9%', label: 'dip in one team', title: 'Manager enablement gap', text: 'Escalate and align priorities.', tags: ['Leadership friction'] },
         ],
         note: 'The figures are design scenarios, not live product data.',
       },
       {
-        heading: 'The job to be done',
-        body: [
-          'Know whether AI-personalised roadmaps drive measurable skill growth, so leaders can step in early and report impact with confidence. Success means sustained skill progression and early risk detection.',
-          'It is emotional work too: the experience should move a leader from anxiety to focus, clarity, control and confidence.',
-        ],
-        bullets: [
-          'Roadmap effectiveness: does personalisation improve outcomes?',
-          'Team progression: which teams are accelerating or stagnating?',
-          'Drop-off diagnosis: where and why are learners disengaging?',
+        heading: 'What leaders need to know',
+        lead: 'Success means sustained skill progression and early risk detection.',
+        cards: [
+          { title: 'Is it working?', text: 'Does personalisation improve outcomes?', tags: ['Effectiveness score', 'Trend over time', 'Adaptation impact'] },
+          { title: 'Who is moving?', text: 'Which teams are accelerating or stalling?', tags: ['Progression velocity', 'Team clustering', 'Benchmarking'] },
+          { title: 'Why the drop-off?', text: 'Where and why are learners disengaging?', tags: ['Module heatmap', 'Inactivity thresholds', 'Root cause'] },
         ],
       },
       {
+        heading: 'The emotional arc',
+        lead: 'From anxiety about performance to confident reporting.',
+        steps: [{ title: 'Anxiety' }, { title: 'Focus' }, { title: 'Clarity' }, { title: 'Control' }, { title: 'Confidence' }],
+      },
+      {
         heading: 'A closed loop, not a report',
-        body: [
-          'Signals start with individual learners and aggregate upward into organisational risk. Interventions then travel back down, and recovery is measured.',
-        ],
-        bullets: [
-          'Signals: engagement, skill progression, AI adaptation logs and module drop-offs.',
-          'Scoring: separate measures combined into one effectiveness score.',
-          'Risk: healthy, watchlist, at risk or critical, at every level.',
-          'Diagnosis: structural or behavioural cause, with a clear owner.',
-          'Intervention: policy for the organisation, roadmap changes for departments, coaching for teams, nudges for individuals.',
-          'Feedback: monitoring is complete only when the impact of an action is measured.',
+        lead: 'Signals travel up. Interventions travel back down.',
+        steps: [
+          { title: 'Signals', text: 'Engagement, skills, drop-offs' },
+          { title: 'Score', text: 'One effectiveness score' },
+          { title: 'Risk', text: 'Healthy to critical' },
+          { title: 'Diagnose', text: 'Cause and owner' },
+          { title: 'Intervene', text: 'The right action' },
+          { title: 'Measure', text: 'Did it recover?' },
         ],
       },
       {
         heading: 'One structure, four levels',
-        body: ['Organisation, department, team and individual each get the visibility and the actions that match their responsibility.'],
-        images: [{ k: 'ai-learning-platform/05-architecture', alt: 'Information architecture linking organisation, department, team and individual levels with their visibility and actions.', small: true }],
-      },
-      {
-        heading: 'The organisation dashboard',
-        body: [
-          'The page follows the order of importance: an executive health snapshot, then the department board, then the trend after intervention. Intervention buttons sit up front so a downturn can be acted on immediately.',
-          'A neutral-first colour strategy keeps a dense enterprise view calm, so colour is saved for what needs attention.',
+        lead: 'Signals aggregate upward. Each level gets who acts, what to monitor and what to do.',
+        cards: [
+          { title: 'Organisation', text: 'Shifts policy and escalates.', tags: ['Executive acts', 'Risk exposure'] },
+          { title: 'Department', text: 'Redesigns roadmaps.', tags: ['Lead acts', 'Process friction'] },
+          { title: 'Team', text: 'Coaching and time allocation.', tags: ['Manager acts', 'Collaboration'] },
+          { title: 'Individual', text: 'Nudges and milestone reinforcement.', tags: ['Learner acts', 'Engagement'] },
         ],
-        images: [{ k: 'ai-learning-platform/03-dashboard', alt: 'Organisation dashboard with four health metrics, a department performance table with intervention buttons and an effectiveness trend.', small: true }],
       },
       {
-        heading: 'An advisor, not just charts',
-        body: ['The AI Advisor interprets the trend and suggests a correction, with the reasoning in view.'],
-        bullets: [
-          'A plain-language summary of what changed.',
-          'Top risks ranked by severity, each with its evidence.',
-          'One recommendation, with Simulate Impact to preview it before committing.',
-          'Follow-up questions in the same panel.',
+        heading: 'The solution',
+        lead: 'Health first, departments next, then the trend. The AI Advisor turns it into a next step.',
+        cards: [
+          { title: 'Act immediately', text: 'Intervention buttons sit up front.' },
+          { title: 'See the reasoning', text: 'Top risks, ranked, each with evidence.' },
+          { title: 'Preview first', text: 'Simulate Impact before committing.' },
         ],
-        images: [{ k: 'ai-learning-platform/04-ai-advisor', alt: 'AI Advisor panel with context summary, top risks, a recommendation, a Simulate Impact button and a follow-up chat.', narrow: true }],
+        prototype: { src: '/prototypes/learnos.html', title: 'LearnOS organisation dashboard, interactive prototype' },
       },
       {
-        heading: 'Where it started',
-        body: ['I worked through the scenarios, jobs and scoring model on paper before opening Figma.'],
-        images: [{ k: 'ai-learning-platform/06-sketches', alt: 'Handwritten brainstorm of drop-off scenarios, the effectiveness score and enterprise jobs to be done.', small: true }],
-      },
-      {
-        heading: 'What the design assumes',
-        bullets: [
-          'The platform tracks behaviour and performance for each learner.',
-          'AI personalisation events are logged and measurable.',
-          'L&D leaders have the authority to trigger interventions.',
+        heading: 'Behind the design',
+        lead: 'Worked out on paper first, then mapped into the information architecture.',
+        imageGrid: 'items-start md:grid-cols-2',
+        images: [
+          { k: 'ai-learning-platform/06-sketches', alt: 'Handwritten brainstorm of drop-off scenarios, the effectiveness score and enterprise jobs to be done.', caption: 'Early sketches' },
+          { k: 'ai-learning-platform/05-architecture', alt: 'Information architecture linking organisation, department, team and individual levels with their visibility and actions.', caption: 'Information architecture' },
         ],
+        note: 'Assumes learner activity and AI personalisation are tracked, and L&D leaders can trigger interventions.',
       },
     ],
   },
