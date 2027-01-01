@@ -6,7 +6,7 @@ const NAV = 0 // sections pin at the very top; the nav pill floats over them
 // used, because once it is stuck the browser reports where it is stuck.
 function naturalTop(panel) {
   let y = panel.parentElement.getBoundingClientRect().top + window.scrollY
-  for (let p = panel.previousElementSibling; p; p = p.previousElementSibling) y += p.offsetHeight
+  for (let p = panel.previousElementSibling; p; p = p.previousElementSibling) y += p.offsetHeight + parseFloat(getComputedStyle(p).marginBottom)
   return y
 }
 
@@ -19,7 +19,10 @@ export function scrollToStacked(el) {
 }
 
 // Each section pins while the next one slides up over it. A section taller than the
-// screen scrolls all the way through first and pins once its bottom is reached.
+// screen scrolls all the way through first and pins once its bottom is reached. The bottom
+// margin then holds it still for a while before the next one rises, so its last lines aren't
+// covered straight away. Panels fill the screen so nothing older shows through that gap.
+// The first panel is left alone: it is already on screen when the page opens.
 export default function SectionStack({ children }) {
   const root = useRef(null)
   const room = useRef(null)
@@ -71,7 +74,7 @@ export default function SectionStack({ children }) {
       {Children.map(children, (child) => (
         <div
           data-stack
-          className="sticky rounded-t-[18px] first:rounded-none first:border-0 first:shadow-none bg-paper shadow-[0_-12px_32px_-16px_rgb(15_23_42/0.22)] [&>section]:rounded-t-[inherit] [&>section>div:only-child]:rounded-t-[inherit] [&>div]:rounded-t-[inherit] [&>div>section:first-child]:rounded-t-[inherit]"
+          className="sticky mb-[35vh] flex min-h-screen flex-col first:mb-0 first:min-h-0 *:flex-1 rounded-t-[18px] first:rounded-none first:border-0 first:shadow-none bg-paper shadow-[0_-12px_32px_-16px_rgb(15_23_42/0.22)] [&>section]:rounded-t-[inherit] [&>section>div:only-child]:rounded-t-[inherit] [&>div]:rounded-t-[inherit] [&>div>section:first-child]:rounded-t-[inherit]"
         >
           {child}
         </div>
