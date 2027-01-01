@@ -10,7 +10,7 @@ export default function About({ page = false }) {
     <section id="about" aria-labelledby="about-title" className={page ? undefined : 'border-t border-line'}>
       <div className={`container-page ${page ? 'pb-14 pt-8 md:pb-20 md:pt-14' : 'py-14 md:py-20'}`}>
         {page && (
-          <Link to="/" className="link mb-10 block w-fit text-[0.9375rem]">
+          <Link to="/" className="link mb-10 flex w-fit items-center gap-1 text-[0.9375rem]">
             <ChevronLeft aria-hidden="true" className="size-4" />Home
           </Link>
         )}
@@ -39,7 +39,7 @@ export default function About({ page = false }) {
           </Link>
         </div>
 
-        <Draggable className="mx-auto hidden w-full max-w-[360px] md:block lg:col-span-5 lg:max-w-[300px] lg:mr-0">
+        <Draggable className="mx-auto w-full max-w-[360px] lg:col-span-5 lg:max-w-[300px] lg:mr-0">
           <PolaroidPrinter />
         </Draggable>
         </div>

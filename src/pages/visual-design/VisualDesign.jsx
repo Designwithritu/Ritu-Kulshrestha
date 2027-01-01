@@ -12,7 +12,7 @@ export default function VisualDesign() {
   return (
     <>
       <header className="container-page pb-12 pt-8 md:pb-16 md:pt-14">
-        <Link to="/playground" className="link text-[0.9375rem]">
+        <Link to="/playground" className="link flex w-fit items-center gap-1 text-[0.9375rem]">
           <ChevronLeft aria-hidden="true" className="size-4" />Playground
         </Link>
         <p className="eyebrow mt-10">

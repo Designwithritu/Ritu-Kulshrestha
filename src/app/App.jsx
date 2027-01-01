@@ -10,6 +10,7 @@ import Home from '@/pages/home/Home'
 const CaseStudy = lazy(() => import('@/pages/case-study/CaseStudy'))
 const EcomSuiteCaseStudy = lazy(() => import('@/pages/case-study/EcomSuiteCaseStudy'))
 const LmsCaseStudy = lazy(() => import('@/pages/case-study/LmsCaseStudy'))
+const BidsquareCaseStudy = lazy(() => import('@/pages/case-study/BidsquareCaseStudy'))
 const AllWork = lazy(() => import('@/pages/work/AllWork'))
 const AboutPage = lazy(() => import('@/pages/about/AboutPage'))
 // Private for now: Playground and its Visual design gallery exist only on the local
@@ -27,13 +28,14 @@ export default function App() {
   // The eComSuite case study is has its own styles and footer; it shares only the site nav
   const standalone = useMatch('/work/ecom-suite')
   const lms = useMatch('/work/ai-learning-platform')
-  if (standalone || lms) {
+  const bidsquare = useMatch('/work/bidsquare')
+  if (standalone || lms || bidsquare) {
     return (
       <>
         <ScrollManager />
         <Nav />
         <Suspense fallback={<div className="min-h-screen bg-white" />}>
-          {lms ? <LmsCaseStudy /> : <EcomSuiteCaseStudy />}
+          {bidsquare ? <BidsquareCaseStudy /> : lms ? <LmsCaseStudy /> : <EcomSuiteCaseStudy />}
         </Suspense>
       </>
     )

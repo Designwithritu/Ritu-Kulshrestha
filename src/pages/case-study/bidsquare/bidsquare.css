@@ -1,0 +1,4 @@
+/* Added on top of ecomsuite.css and lms.css, so the case studies share one format. Bidsquare accent colour. */
+:root{--p:#3f5bd6;--p7:#2c43ac}
+.cover{margin-top:28px}
+.cover img{display:block;width:100%;height:auto}
