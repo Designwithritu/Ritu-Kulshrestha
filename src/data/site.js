@@ -10,6 +10,7 @@ export const profile = {
   locationLine: 'Bangalore, India · Open to remote or relocation',
   availability: 'Open to full-time Product & UX/UI roles',
   email: 'ritukulshrestha061@gmail.com',
+  phone: '+91 8955765999',
   resume: '/Ritu-Kulshrestha-Resume.pdf',
   headline: 'I design products founders can sell and users can trust.',
   intro:
