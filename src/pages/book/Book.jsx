@@ -156,7 +156,7 @@ export default function Book() {
                           setDate(d)
                           setSlot(null)
                         }}
-                        className="relative grid aspect-square cursor-pointer place-items-center rounded-full text-[0.9375rem] font-semibold hover:text-teal-800 hover:underline hover:underline-offset-4 disabled:cursor-default disabled:font-normal disabled:text-line disabled:no-underline"
+                        className="relative grid aspect-square cursor-pointer place-items-center rounded-full text-[0.9375rem] font-semibold hover:text-aqua hover:underline hover:underline-offset-4 disabled:cursor-default disabled:font-normal disabled:text-line disabled:no-underline"
                       >
                         {d.getUTCDate()}
                         {(i === 0 || d.getUTCDate() === 1) && <span className="absolute bottom-0.5 text-[0.625rem] font-medium uppercase text-muted">{fmt(d, { month: 'short' })}</span>}

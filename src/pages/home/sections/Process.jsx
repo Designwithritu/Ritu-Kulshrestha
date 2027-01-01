@@ -13,15 +13,15 @@ const toolChips = {
   Lovable: { logo: 'lovable' },
   Framer: { logo: 'framer' },
   Replit: { logo: 'replit' },
-  'Google Stitch': { icon: FlaskConical, tint: 'border-pen-pink/30 bg-pastel-pink' },
+  'Google Stitch': { icon: FlaskConical },
 }
 
 function ToolChip({ name }) {
-  const { logo, icon: Icon, tint = 'border-line bg-white' } = toolChips[name] ?? {}
+  const { logo, icon: Icon } = toolChips[name] ?? {}
   return (
     <li
       title={name}
-      className={`grid size-11 place-items-center rounded-full border ${tint} transition-transform duration-200 hover:-translate-y-0.5 hover:border-mint-edge`}
+      className={`grid size-11 place-items-center rounded-full border border-line bg-white transition-transform duration-200 hover:-translate-y-0.5 hover:border-aqua`}
     >
       {logo ? <BrandLogo name={logo} className="size-5" /> : Icon && <Icon aria-hidden="true" className="size-5 text-ink" strokeWidth={1.6} />}
       <span className="sr-only">{name}</span>

@@ -51,7 +51,7 @@ export default function Nav() {
           <div className="flex items-center gap-1 md:hidden">
           <button
             type="button"
-            className="inline-flex size-11 items-center justify-center rounded-full hover:text-teal-800"
+            className="inline-flex size-11 items-center justify-center rounded-full hover:text-aqua"
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen((v) => !v)}

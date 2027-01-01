@@ -8,7 +8,7 @@ import { mailto, profile } from '@/data/site'
 // The first ever submission needs a one-time activation click in my inbox.
 const ENDPOINT = `https://formsubmit.co/${profile.email}`
 const AUTO_REPLY = 'Thanks for getting in touch! Your message has reached me and I will reply soon. Ritu Kulshrestha'
-const label = 'block text-[0.9375rem] font-normal text-ink-2'
+const label = 'block text-[0.8125rem] font-normal leading-5 text-ink-2'
 
 // Each rule returns a short corrective tip, or '' when the value is fine.
 const rules = {
@@ -74,7 +74,7 @@ export default function ConnectForm() {
           {text}
           <Tag
             name={name}
-            className="field"
+            className="field block h-9 resize-none py-1.5! text-sm!"
             aria-invalid={tip ? 'true' : undefined}
             aria-describedby={tip ? tipId : undefined}
             {...props}
@@ -99,24 +99,22 @@ export default function ConnectForm() {
       onBlur={recheck}
       onChange={recheck}
       aria-label="Contact form"
-      className="grid gap-3"
+      className="grid gap-2.5"
     >
       <input type="hidden" name="_subject" value="New message from your portfolio" />
       <input type="hidden" name="_template" value="table" />
       <input type="hidden" name="_autoresponse" value={AUTO_REPLY} />
       <input type="hidden" name="_next" value={`${window.location.origin}/thank-you`} />
-      <div className="grid gap-3 sm:grid-cols-2 sm:items-start">
-        {input('First name', 'Name', { autoComplete: 'given-name', placeholder: 'First name' })}
-        {input('Last name', 'Last name', { autoComplete: 'family-name', placeholder: 'Last name' })}
-      </div>
+      {input('First name', 'Name', { autoComplete: 'given-name', placeholder: 'First name' })}
+      {input('Last name', 'Last name', { autoComplete: 'family-name', placeholder: 'Last name' })}
       {input('email', 'Email', { type: 'email', autoComplete: 'email', placeholder: 'you@company.com' })}
       {input('mobile', 'Mobile number (optional)', { type: 'tel', autoComplete: 'tel', placeholder: '+91 98765 43210' })}
-      {input('message', 'Message (optional)', { rows: 2, placeholder: 'I wanted to connect regarding…' }, 'textarea')}
+      {input('message', 'Message (optional)', { rows: 1, placeholder: 'Your message…' }, 'textarea')}
       <input name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
-      <button type="submit" disabled={status === 'sending'} className="btn btn-primary btn-submit w-full">
+      <button type="submit" disabled={status === 'sending'} className="btn btn-primary btn-submit h-9 min-h-0! w-full py-0! text-sm!">
         {status === 'sending' ? 'Sending…' : 'Submit'}
       </button>
-      <p className="text-[0.8125rem] text-muted">Your details are only used to reply to you, and are delivered by FormSubmit.</p>
+      <p className="text-[0.75rem] leading-[18px] text-muted">Your details are only used to reply to you, and are delivered by FormSubmit.</p>
       {status === 'offline' && (
         <p role="alert" className="text-base text-ink">
           You seem to be offline, so this didn’t send. <a className="link" href={mailto()}>Or email me</a>.

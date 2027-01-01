@@ -5,7 +5,7 @@ import Img from '@/components/ui/Img'
 // Every card uses the same image height so nothing dominates the grid.
 export default function ProjectCard({ project, base = '/work', className = '' }) {
   const body = (
-    <div className="flex h-full flex-col rounded-card border border-line bg-white p-4 transition-colors md:p-5 group-hover:border-mint-edge">
+    <div className="flex h-full flex-col rounded-card border border-line bg-white p-4 transition-colors md:p-5 group-hover:border-aqua">
       <div className="h-44 overflow-hidden rounded-xl border border-line bg-paper-2 lg:h-48">
         <Img
           k={project.card}

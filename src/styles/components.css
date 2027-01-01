@@ -19,17 +19,17 @@
   /* Primary: ink (Grey-800) fill, white label */
   /* CTA states: Default black pill, Hover Teal-700 pill, Selected / pressed Teal-500 pill */
   .btn-primary { @apply bg-ink text-white; }
-  .btn-primary:hover:not(:disabled) { background: var(--color-teal-700); }
+  .btn-primary:hover:not(:disabled) { background: var(--color-aqua); color: var(--color-ink); }
   .btn-primary:active:not(:disabled),
   .btn-primary[aria-pressed="true"],
   .btn-primary[aria-current="page"] { background: var(--color-aqua); }
   /* Nav tabs, chips and secondary buttons (Default / Hover / Selected): text with a Teal-800 underline → soft teal tile */
   .chip:hover:not(:disabled) {
     background: transparent;
-    color: var(--color-teal-800);
+    color: var(--color-aqua);
     border-color: transparent;
     border-radius: 0;
-    box-shadow: inset 0 -1.5px 0 var(--color-teal-800);
+    box-shadow: inset 0 -1.5px 0 var(--color-aqua);
   }
   .btn-selected,
   .btn-selected:hover,
@@ -41,40 +41,35 @@
     border-radius: 8px;
     box-shadow: none;
   }
-  /* Nav tab: icon + label in Teal-800. Hover and Selected both show a thin underline across the tab */
-  .nav-tab { @apply relative inline-flex items-center gap-2 px-4 py-2 text-[0.9375rem] font-semibold text-teal-800; }
-  .nav-tab::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: var(--color-teal-800); opacity: 0; transition: opacity 0.15s; }
-  .nav-tab:hover::after,
-  .nav-tab[aria-current="page"]::after,
-  .nav-tab[aria-pressed="true"]::after { opacity: 1; }
-  /* Main nav link: grey at rest; the current page sits on a frosted glass pill */
-  .nav-pill { @apply inline-flex items-center justify-center gap-2 rounded-full border border-transparent px-5 py-1.5 text-[1rem] font-medium text-ink-2 transition-colors duration-150 hover:text-ink; }
-  .nav-pill[aria-current="page"] { @apply text-ink; background: rgb(148 163 184 / 0.14); border-color: rgb(148 163 184 / 0.22); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.8); backdrop-filter: blur(12px) saturate(1.6); }
+  /* Nav pill (main nav and Work filters): grey at rest; the current one sits on a frosted glass pill */
+  .nav-pill { @apply inline-flex items-center justify-center gap-2 rounded-full border border-transparent px-5 py-1.5 text-[1rem] font-medium text-ink-2 transition-colors duration-150 hover:text-aqua; }
+  .nav-pill[aria-current="page"],
+  .nav-pill[aria-pressed="true"] { @apply text-ink; background: rgb(148 163 184 / 0.14); border-color: rgb(148 163 184 / 0.22); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.8); backdrop-filter: blur(12px) saturate(1.6); }
   /* Text field: grey fill at rest, white with a teal border when focused */
-  .field { @apply mt-1 w-full rounded-lg border border-line bg-paper-2 px-3.5 py-2 text-[0.9375rem] font-normal text-ink transition-colors duration-150 placeholder:text-grey-500 hover:border-grey-500 focus:border-teal-700 focus:bg-white; }
+  .field { @apply mt-1 w-full rounded-lg border border-line bg-paper-2 px-3.5 py-2 text-[0.9375rem] font-normal text-ink transition-colors duration-150 placeholder:text-grey-500 hover:border-aqua focus:border-aqua focus:bg-white; }
   .field:focus-visible { outline: none; }
   /* Secondary */
   /* Secondary CTA: Default outlined pill, Hover Teal-200 fill, Selected Teal-500 fill */
   /* Form submit: ink with slightly rounded corners and a regular-weight label */
   .btn-submit { border-radius: 8px; font-weight: 400; }
   .btn-ghost { @apply border border-ink bg-transparent text-ink; }
-  .btn-ghost:hover:not(:disabled) { background: var(--color-aqua-mid); border-color: var(--color-tape-lime); color: var(--color-ink); }
+  .btn-ghost:hover:not(:disabled) { background: var(--color-aqua); border-color: var(--color-aqua); color: var(--color-ink); }
   .btn-ghost:active:not(:disabled),
   .btn-ghost[aria-pressed="true"],
   .btn-ghost[aria-current="page"] { background: var(--color-aqua); border-color: var(--color-aqua); color: #fff; }
   /* Round icon button (secondary) */
   .icon-btn {
-    @apply grid size-11 shrink-0 place-items-center rounded-full border border-line bg-white text-lg text-ink transition-all duration-200 hover:border-teal-800 hover:text-teal-800 disabled:pointer-events-none disabled:opacity-40;
+    @apply grid size-11 shrink-0 place-items-center rounded-full border border-line bg-white text-lg text-ink transition-all duration-200 hover:border-aqua hover:text-aqua disabled:pointer-events-none disabled:opacity-40;
   }
   /* Filter chip: selected state matches the primary button */
   .chip {
     @apply min-h-10 rounded-full border border-line bg-white px-4 text-[1rem] font-medium text-ink-2 transition-all duration-200;
   }
   /* Plain text that is clickable */
-  .text-hover { @apply underline-offset-4 transition-colors hover:text-aqua-link hover:underline; }
+  .text-hover { @apply underline-offset-4 transition-colors hover:text-aqua hover:underline; }
   /* Text link with an arrow */
   .link {
-    @apply font-medium text-aqua-link underline-offset-4 hover:underline;
+    @apply font-medium text-aqua-link underline-offset-4 hover:text-aqua hover:underline;
   }
   .chevron::after { content: ""; display: inline-block; width: 1em; height: 1em; margin-left: 0.3em; vertical-align: -0.15em; background: currentColor; transition: margin 0.2s; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M12 5l7 7-7 7'/%3E%3C/svg%3E") center / contain no-repeat; }
   .chevron:hover::after { margin-left: 0.5em; }

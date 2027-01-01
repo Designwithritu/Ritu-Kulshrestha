@@ -292,7 +292,7 @@ export default function Scrapbook() {
     e.preventDefault()
   }
 
-  const tool = 'flex h-10 min-w-10 items-center justify-center rounded-full px-3 text-[0.9375rem] transition-colors hover:text-teal-800'
+  const tool = 'flex h-10 min-w-10 items-center justify-center rounded-full px-3 text-[0.9375rem] transition-colors hover:text-aqua'
   const bar = 'pointer-events-auto flex items-center gap-1 rounded-full border border-line bg-white/90 p-1 shadow-card backdrop-blur'
 
   return (

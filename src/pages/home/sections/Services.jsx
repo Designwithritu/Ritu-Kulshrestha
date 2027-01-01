@@ -24,7 +24,7 @@ export default function Services() {
                 <span className="text-muted">{s.body}</span>
                 <span
                   aria-hidden="true"
-                  className="hidden size-14 place-items-center rounded-full border border-line bg-white text-xl transition-all duration-300 group-hover:-rotate-45 group-hover:border-mint-edge group-hover:bg-aqua md:grid"
+                  className="hidden size-14 place-items-center rounded-full border border-line bg-white text-xl transition-all duration-300 group-hover:-rotate-45 group-hover:border-aqua group-hover:bg-aqua md:grid"
                 >
                   →
                 </span>

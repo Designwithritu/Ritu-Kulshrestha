@@ -34,9 +34,9 @@ export default function AllWork() {
         </p>
         <h1 className="mt-3 max-w-4xl text-display font-semibold">Product Stories</h1>
         <p className="mt-5 max-w-2xl text-lead text-grey-600">Real products with measurable results, and how I figured out the messy middle to make every screen feel like one system.</p>
-        <div role="group" aria-label="Filter projects by category" className="-ml-4 mt-8 flex flex-wrap gap-2">
+        <div role="group" aria-label="Filter projects by category" className="mt-8 flex w-fit flex-wrap gap-1">
           {categories.map((c) => (
-            <button key={c.id} type="button" aria-pressed={filter === c.id} onClick={() => setFilter(c.id)} className="nav-tab cursor-pointer">
+            <button key={c.id} type="button" aria-pressed={filter === c.id} onClick={() => setFilter(c.id)} className="nav-pill cursor-pointer max-sm:gap-1.5! max-sm:px-2.5! max-sm:text-sm!">
               <c.icon aria-hidden="true" className="size-4.5" strokeWidth={1.8} />
               {c.label}
             </button>

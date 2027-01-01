@@ -26,7 +26,7 @@ export default function Footer() {
               <a
                 href={c.href}
                 {...(c.external && { target: '_blank', rel: 'noreferrer' })}
-                className="inline-flex min-h-11 items-center gap-1 px-3 text-[1.0625rem] font-normal text-white/85 underline-offset-4 transition-colors hover:text-white hover:underline"
+                className="inline-flex min-h-11 items-center gap-1 px-3 text-[1.0625rem] font-normal text-white/85 underline-offset-4 transition-colors hover:text-aqua hover:underline"
               >
                 {c.label}
                 {c.external && (
@@ -43,7 +43,7 @@ export default function Footer() {
 
       <div className="container-page flex flex-col items-center gap-3 border-t border-white/15 py-5 text-[0.8125rem] text-grey-500 sm:flex-row sm:justify-between">
         <p>© {new Date().getFullYear()} {profile.name} · {profile.locationLine}</p>
-        <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="flex items-center gap-1.5 transition-colors hover:text-white">
+        <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="flex items-center gap-1.5 transition-colors hover:text-aqua">
           Back to top
           <ArrowUp aria-hidden="true" className="size-4" />
         </button>

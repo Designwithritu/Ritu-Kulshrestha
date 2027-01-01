@@ -158,9 +158,9 @@ export default function CaseStudy({ playground = false }) {
 
       {/* Next project: one quiet line */}
       <nav aria-label="Next case study" className="container-page border-t border-line">
-        <Link to={`${base}/${next.slug}`} className="group flex items-center justify-between gap-4 py-6 text-muted transition-colors hover:text-teal-800">
+        <Link to={`${base}/${next.slug}`} className="group flex items-center justify-between gap-4 py-6 text-muted transition-colors hover:text-aqua">
           <span className="text-[0.9375rem]">
-            Next case study: <span className="font-semibold text-ink group-hover:text-teal-800">{next.name}</span>
+            Next case study: <span className="font-semibold text-ink group-hover:text-aqua">{next.name}</span>
           </span>
           <ArrowRight aria-hidden="true" className="size-5 transition-transform duration-200 group-hover:translate-x-1" strokeWidth={1.8} />
         </Link>

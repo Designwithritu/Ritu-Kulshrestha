@@ -37,7 +37,7 @@ export default function PolaroidPrinter() {
               print()
             }}
             disabled={state === 'printing'}
-            className="btn btn-ghost whitespace-nowrap !min-h-8 !border-0 !bg-line/60 !px-4 !text-sm hover:!bg-aqua-mid"
+            className="btn btn-ghost whitespace-nowrap !min-h-8 !border-0 !bg-line/60 !px-4 !text-sm hover:!bg-aqua"
           >
             {state === 'idle' ? 'Print' : 'Reprint'}
           </button>
