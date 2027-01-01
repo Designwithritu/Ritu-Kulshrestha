@@ -11,8 +11,8 @@ const contacts = [
 
 export default function Footer() {
   return (
-    <footer className="bg-ink text-white">
-      <div className="container-page py-20 text-center md:py-28">
+    <footer className="flex min-h-175 flex-col bg-ink text-white">
+      <div className="container-page flex flex-1 flex-col justify-center py-20 text-center">
         <h2 className="mx-auto max-w-3xl font-display text-[2rem] font-normal leading-tight md:text-[2.75rem]">
           Currently accepting the right role
         </h2>

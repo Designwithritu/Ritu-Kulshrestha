@@ -2,7 +2,8 @@ import usePageMeta from '@/hooks/usePageMeta'
 import SectionStack from '@/components/effects/SectionStack'
 import ContactCTA from '@/components/sections/ContactCTA'
 import Hero from './sections/Hero'
-import Tools from './sections/Tools'
+// Tools ribbon hidden for now: uncomment this and <Tools /> below to bring it back
+// import Tools from './sections/Tools'
 import Proof from './sections/Proof'
 import Work from './sections/Work'
 import Process from './sections/Process'
@@ -20,7 +21,7 @@ export default function Home() {
       <div>
         <Proof />
         <HiringBand />
-        <Tools />
+        {/* <Tools /> */}
       </div>
       <About />
       <ContactCTA />

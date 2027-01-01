@@ -10,7 +10,8 @@ const links = [
   ...(import.meta.env.DEV ? [{ to: '/playground', label: 'Playground', page: '/playground', icon: Lightbulb }] : []),
 ]
 
-// Magic UI-style floating pill nav: frosted white, hairline border, soft shadow.
+// Floating pill nav: frosted white with a soft shadow; the current page sits in its own raised pill.
+// The header stays 70px tall, which the home page section stack relies on.
 export default function Nav() {
   const [open, setOpen] = useState(false)
   const location = useLocation()
@@ -19,21 +20,22 @@ export default function Nav() {
   const current = (l) => location.pathname === l.page || (l.page !== '/' && location.pathname.startsWith(`${l.page}/`))
 
   return (
-    <header className="site-nav sticky top-0 z-50 border-b border-white/40 bg-white/55 shadow-[0_1px_0_0_rgb(0_0_0/0.06)] backdrop-blur-xl backdrop-saturate-150">
+    <header className="site-nav sticky top-0 z-50 h-17.5 pt-4">
       <div className="container-page">
-        <nav className="flex h-17.25 items-center justify-between gap-6 md:grid md:grid-cols-[1fr_auto_1fr]" aria-label="Main">
-          <Link to="/" className="flex items-center gap-2 justify-self-start text-[1rem] font-semibold tracking-tight" aria-label={`${profile.name}, home`}>
-            <img src="/logo.webp" alt="" width="40" height="40" className="size-10 rounded-lg" />
+        <div className={`mx-auto border border-white/60 bg-white/80 pl-1.5 pr-1.5 md:w-fit shadow-[inset_0_1px_0_rgb(255_255_255/0.8),0_0_0_1px_rgb(15_23_42/0.07),0_8px_24px_-16px_rgb(15_23_42/0.18)] backdrop-blur-xl backdrop-saturate-180 ${open ? 'rounded-3xl' : 'rounded-full'}`}>
+        <nav className="flex h-12.5 items-center justify-between gap-6 md:justify-center md:gap-5" aria-label="Main">
+          <Link to="/" className="flex items-center gap-2 text-[1rem] font-semibold tracking-tight" aria-label={`${profile.name}, home`}>
+            <img src="/logo.webp" alt="" width="40" height="40" className="size-9 rounded-full" />
             Ritu Kulshrestha
           </Link>
 
-          <ul className="hidden items-center gap-6 md:flex md:justify-self-center">
+          <ul className="hidden items-center gap-1 md:flex">
             {links.map((l) => (
               <li key={l.to}>
                 <Link
                   to={l.to}
                   aria-current={current(l) ? 'page' : undefined}
-                  className="nav-tab"
+                  className="nav-pill"
                 >
                   <l.icon aria-hidden="true" className="size-4.5" strokeWidth={1.8} />
                   {l.label}
@@ -41,7 +43,7 @@ export default function Nav() {
               </li>
             ))}
           </ul>
-          <Link to="/resume" className="btn btn-primary btn-sm hidden justify-self-end md:inline-flex">
+          <Link to="/resume" className="btn btn-primary btn-sm hidden md:inline-flex">
             <FileText aria-hidden="true" className="size-4" strokeWidth={1.8} />
             View resume
           </Link>
@@ -62,13 +64,13 @@ export default function Nav() {
 
         {open && (
           <div id="mobile-menu" className="border-t border-line pb-7 pt-4 md:hidden">
-            <ul className="flex flex-col gap-3">
+            <ul className="flex flex-col gap-2">
               {links.map((l) => (
                 <li key={l.to}>
                   <Link
                     to={l.to}
                     aria-current={current(l) ? 'page' : undefined}
-                    className="nav-tab flex! min-h-12! text-[1.0625rem]!"
+                    className="nav-pill flex! min-h-12! text-[1.0625rem]!"
                   >
                     <l.icon aria-hidden="true" className="size-5" strokeWidth={1.8} />
                     {l.label}
@@ -82,6 +84,7 @@ export default function Nav() {
             </Link>
           </div>
         )}
+        </div>
       </div>
     </header>
   )

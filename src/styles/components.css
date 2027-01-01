@@ -47,6 +47,9 @@
   .nav-tab:hover::after,
   .nav-tab[aria-current="page"]::after,
   .nav-tab[aria-pressed="true"]::after { opacity: 1; }
+  /* Main nav link: grey at rest; the current page sits on a frosted glass pill */
+  .nav-pill { @apply inline-flex items-center justify-center gap-2 rounded-full border border-transparent px-5 py-1.5 text-[1rem] font-medium text-ink-2 transition-colors duration-150 hover:text-ink; }
+  .nav-pill[aria-current="page"] { @apply text-ink; background: rgb(148 163 184 / 0.14); border-color: rgb(148 163 184 / 0.22); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.8); backdrop-filter: blur(12px) saturate(1.6); }
   /* Text field: grey fill at rest, white with a teal border when focused */
   .field { @apply mt-1 w-full rounded-lg border border-line bg-paper-2 px-3.5 py-2 text-[0.9375rem] font-normal text-ink transition-colors duration-150 placeholder:text-grey-500 hover:border-grey-500 focus:border-teal-700 focus:bg-white; }
   .field:focus-visible { outline: none; }
