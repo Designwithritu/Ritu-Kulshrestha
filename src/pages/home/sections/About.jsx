@@ -14,8 +14,9 @@ export default function About({ page = false }) {
             <ChevronLeft aria-hidden="true" className="size-4" />Home
           </Link>
         )}
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
-        <div className="lg:col-span-7">
+        {/* Phones read heading, printer, text. From lg up the printer sits to the right of both text blocks. */}
+        <div className="grid gap-y-6 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-0">
+        <div className="lg:col-span-7 lg:col-start-1 lg:row-start-1 lg:self-end">
           <p className="eyebrow">
             <UserRound aria-hidden="true" />
             About
@@ -23,7 +24,14 @@ export default function About({ page = false }) {
           <Heading id="about-title" className={`mt-3 font-semibold ${page ? 'text-display' : 'text-h1'}`}>
             I notice the small things.
           </Heading>
-          <div className="mt-5 space-y-4 text-left text-grey-600">
+        </div>
+
+        <Draggable className="mx-auto w-full max-w-[360px] lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:self-center lg:max-w-[300px] lg:mr-0">
+          <PolaroidPrinter />
+        </Draggable>
+
+        <div className="lg:col-span-7 lg:col-start-1 lg:row-start-2 lg:self-start">
+          <div className="space-y-4 text-left lg:mt-5 text-grey-600">
             <p>
               I’m Ritu, a Product Designer driven by a simple habit, getting to the root of a problem before touching a solution. Even as a kid, knowing what something was never felt like enough; I wanted to know why it existed and how people used it.
             </p>
@@ -39,9 +47,6 @@ export default function About({ page = false }) {
           </Link>
         </div>
 
-        <Draggable className="mx-auto w-full max-w-[360px] lg:col-span-5 lg:max-w-[300px] lg:mr-0">
-          <PolaroidPrinter />
-        </Draggable>
         </div>
       </div>
     </section>
