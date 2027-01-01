@@ -21,7 +21,7 @@ export default function Nav() {
   return (
     <header className="site-nav sticky top-0 z-50 border-b border-white/40 bg-white/55 shadow-[0_1px_0_0_rgb(0_0_0/0.06)] backdrop-blur-xl backdrop-saturate-150">
       <div className="container-page">
-        <nav className="flex h-[69px] items-center justify-between gap-6 md:grid md:grid-cols-[1fr_auto_1fr]" aria-label="Main">
+        <nav className="flex h-17.25 items-center justify-between gap-6 md:grid md:grid-cols-[1fr_auto_1fr]" aria-label="Main">
           <Link to="/" className="flex items-center gap-2 justify-self-start text-[1rem] font-semibold tracking-tight" aria-label={`${profile.name}, home`}>
             <img src="/logo.webp" alt="" width="40" height="40" className="size-10 rounded-lg" />
             Ritu Kulshrestha
@@ -35,7 +35,7 @@ export default function Nav() {
                   aria-current={current(l) ? 'page' : undefined}
                   className="nav-tab"
                 >
-                  <l.icon aria-hidden="true" className="size-[1.125rem]" strokeWidth={1.8} />
+                  <l.icon aria-hidden="true" className="size-4.5" strokeWidth={1.8} />
                   {l.label}
                 </Link>
               </li>
@@ -68,7 +68,7 @@ export default function Nav() {
                   <Link
                     to={l.to}
                     aria-current={current(l) ? 'page' : undefined}
-                    className="nav-tab !flex !min-h-12 !text-[1.0625rem]"
+                    className="nav-tab flex! min-h-12! text-[1.0625rem]!"
                   >
                     <l.icon aria-hidden="true" className="size-5" strokeWidth={1.8} />
                     {l.label}

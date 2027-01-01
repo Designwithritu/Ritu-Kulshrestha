@@ -37,7 +37,7 @@ export default function AllWork() {
         <div role="group" aria-label="Filter projects by category" className="-ml-4 mt-8 flex flex-wrap gap-2">
           {categories.map((c) => (
             <button key={c.id} type="button" aria-pressed={filter === c.id} onClick={() => setFilter(c.id)} className="nav-tab cursor-pointer">
-              <c.icon aria-hidden="true" className="size-[1.125rem]" strokeWidth={1.8} />
+              <c.icon aria-hidden="true" className="size-4.5" strokeWidth={1.8} />
               {c.label}
             </button>
           ))}

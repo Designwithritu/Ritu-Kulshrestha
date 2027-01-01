@@ -33,7 +33,7 @@ export default function CaseStudy({ playground = false }) {
           alt={p.heroAlt ?? `${p.name} case study cover`}
           priority
           sizes="(min-width: 1280px) 1184px, 100vw"
-          className="mt-10 w-full rounded-[var(--radius-card)] border border-line bg-paper-2"
+          className="mt-10 w-full rounded-(--radius-card) border border-line bg-paper-2"
         />
         <div className="mt-10 grid gap-3 md:grid-cols-3">
           {p.focus.map(([k, v], i) => {
@@ -47,7 +47,7 @@ export default function CaseStudy({ playground = false }) {
             )
           })}
         </div>
-        <div className="mt-10 flex flex-col items-start gap-5 rounded-[var(--radius-card)] border border-line bg-aqua-soft p-6 md:flex-row md:items-center md:justify-between md:p-8">
+        <div className="mt-10 flex flex-col items-start gap-5 rounded-(--radius-card) border border-line bg-aqua-soft p-6 md:flex-row md:items-center md:justify-between md:p-8">
           <p className="max-w-3xl">
             <strong className="font-semibold">Want the full story?</strong> The complete case study, with screens and decisions, lives on Behance.
           </p>
@@ -95,7 +95,7 @@ export default function CaseStudy({ playground = false }) {
 
       {p.showHero && (
         <div className="container-page">
-          <Img k={p.hero} alt={p.heroAlt} priority sizes="(min-width: 1280px) 1184px, 100vw" className="w-full rounded-[var(--radius-card)] border border-line bg-paper-2" />
+          <Img k={p.hero} alt={p.heroAlt} priority sizes="(min-width: 1280px) 1184px, 100vw" className="w-full rounded-(--radius-card) border border-line bg-paper-2" />
         </div>
       )}
 
@@ -107,7 +107,7 @@ export default function CaseStudy({ playground = false }) {
             ['What I did', p.tldr.approach, PenTool],
             ['The result', p.tldr.result, Trophy],
           ].map(([h, t, Icon], i) => (
-            <div key={h} className={`rounded-[var(--radius-card)] p-7 md:p-8 ${i === 2 ? 'border border-aqua-deep/30 bg-aqua-soft' : 'tile'}`}>
+            <div key={h} className={`rounded-(--radius-card) p-7 md:p-8 ${i === 2 ? 'border border-aqua-deep/30 bg-aqua-soft' : 'tile'}`}>
               <h2 className={`flex items-center gap-2 font-sans text-[1.0625rem] font-semibold tracking-normal! ${i === 2 ? 'text-aqua-link' : 'text-muted'}`}>
                 <Icon aria-hidden="true" className="size-5" />
                 {h}
@@ -148,7 +148,7 @@ export default function CaseStudy({ playground = false }) {
                     ))}
                   </ul>
                 )}
-                {s.note && <p className="!text-sm !text-muted">{s.note}</p>}
+                {s.note && <p className="text-sm! text-muted!">{s.note}</p>}
               </div>
             </div>
             {s.images && <Figures images={s.images} />}
@@ -217,7 +217,7 @@ function VisualSection({ section: s, id }) {
       {s.prototype && (
         <div className="mx-auto mt-8 max-w-4xl">
           {/* From lg up the frame is drawn at 75%, so the small window keeps the full desktop layout */}
-          <div className="h-[560px] overflow-hidden rounded-[var(--radius-card)] border border-line bg-paper-2">
+          <div className="h-[560px] overflow-hidden rounded-(--radius-card) border border-line bg-paper-2">
             <iframe
               src={s.prototype.src}
               title={s.prototype.title}
@@ -238,7 +238,7 @@ function VisualSection({ section: s, id }) {
         <div className={`mt-8 grid gap-4 md:gap-6 ${s.imageGrid ?? ''}`}>
           {s.images.map((im) => (
             <figure key={im.k}>
-              <Img k={im.k} alt={im.alt} sizes="(min-width: 1024px) 800px, 100vw" className="w-full rounded-[var(--radius-card)] border border-line bg-paper-2" />
+              <Img k={im.k} alt={im.alt} sizes="(min-width: 1024px) 800px, 100vw" className="w-full rounded-(--radius-card) border border-line bg-paper-2" />
               {im.caption && <figcaption className="mt-3 text-sm text-muted">{im.caption}</figcaption>}
             </figure>
           ))}
@@ -264,7 +264,7 @@ function Figures({ images }) {
             k={im.k}
             alt={im.alt}
             sizes={grid ? '(min-width: 768px) 50vw, 100vw' : '(min-width: 1280px) 1184px, 100vw'}
-            className={`w-full rounded-[var(--radius-card)] bg-paper-2 ${im.tall ? 'mx-auto max-w-4xl' : ''}`}
+            className={`w-full rounded-(--radius-card) bg-paper-2 ${im.tall ? 'mx-auto max-w-4xl' : ''}`}
           />
           {im.caption && <figcaption className="mt-3 text-sm text-muted">{im.caption}</figcaption>}
         </figure>

@@ -8,7 +8,7 @@
 <title>LearnOS | Organization Performance Dashboard (prototype)</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root { --p: #3924db; --soft: #ebe9fb; --bg: #f6f6f8; --line: #e2e8f0; --ink: #0f172a; --mute: #64748b; --good: #15803d; --warn: #b45309; --bad: #b91c1c; }
+  :root { --p: #3924db; --soft: #ebe9fb; --bg: #f6f6f8; --line: #e2e8f0; --ink: #0f172a; --mute: #475569; --good: #15803d; --warn: #b45309; --bad: #b91c1c; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; }
   body { font: 14px/1.5 'Plus Jakarta Sans', system-ui, sans-serif; color: var(--ink); background: var(--bg); overflow: hidden; }
@@ -163,7 +163,7 @@
       <section aria-labelledby="h-snap">
         <div class="row"><h2 id="h-snap">Executive Health Snapshot</h2><span style="color:var(--mute);font-style:italic">Last updated 2 mins ago</span></div>
         <div class="kpis">
-          <div class="card kpi"><div class="top">Roadmap Effectiveness <span class="chip AtRisk">-4 pts</span></div><b>74 <span>/100</span></b><div class="bar"><i style="width:74%"></i></div></div>
+          <div class="card kpi"><div class="top">Roadmap Effectiveness <span class="chip Healthy">+2 pts</span></div><b>74 <span>/100</span></b><div class="bar"><i style="width:74%"></i></div></div>
           <div class="card kpi"><div class="top">Active Learners <span class="chip Healthy">+3%</span></div><b>82%</b><div class="bar"><i style="width:82%"></i></div></div>
           <button class="card kpi" id="riskCard" aria-pressed="false"><span class="top">Departments at Risk <span class="chip Watchlist">Watchlist</span></span><b id="riskCount"></b><small id="riskNames" style="color:var(--mute);margin-top:auto"></small></button>
           <div class="card kpi"><div class="top">Skill Progression <span class="chip AtRisk">-14% vs target</span></div><b>71%</b><div class="bar"><i style="width:71%;opacity:.35"></i></div></div>
