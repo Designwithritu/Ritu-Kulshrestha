@@ -1,5 +1,7 @@
+import initFitBoard from '../fitBoard'
+
 export default function initEcomSuite(){
- var off=[];
+ var off=[initFitBoard()];
 
 
  var stage=document.getElementById('stage'),imgs=[].slice.call(stage.querySelectorAll('img[data-s]')),steps=[].slice.call(document.querySelectorAll('.psteps [data-s]')),cur=document.getElementById('cur'),rip=document.getElementById('rip'),busy=document.getElementById('busy'),mask=document.getElementById('mask'),rvb=document.getElementById('rv-bar'),rvc=document.getElementById('rv-chk');

@@ -312,7 +312,7 @@ th{border-bottom:2px solid var(--p);color:var(--p7)}
 .sb{margin:8px 0 6px}.sb i{height:5px}.rl{font-size:12px;line-height:1.6}
 .kp{padding:11px 12px;gap:10px}.kp svg{width:22px;height:22px}.kp small{font-size:12px}.kp strong{font-size:17px}.kp .rk{font-size:17px}.kp em{font-size:11px}
 .kc{grid-template-columns:repeat(4,1fr);gap:10px}
-@media(max-width:900px){.kc{grid-template-columns:1fr 1fr}}
+@media(min-width:768px) and (max-width:900px){.kc{grid-template-columns:1fr 1fr}}
 .rail{width:40px;padding:7px 0;gap:6px;border-radius:10px}.rail span{width:28px;height:28px}.rail svg{width:15px;height:15px}
 .rw{gap:14px}
 .pg button{min-width:28px;height:28px;font-size:12.5px;border-radius:5px;padding:0 6px}
@@ -403,7 +403,6 @@ th{border-bottom:1px solid #C9C9CF}
 .cg2 .fs2{grid-template-columns:1fr 1fr 1fr}
 .subh{margin:18px 0 8px;font:600 11.5px 'Bricolage Grotesque';letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
 .subh em{font-style:normal;text-transform:none;letter-spacing:.02em;background:#FFF4E5;color:#C2410C;border-radius:99px;padding:2px 8px;margin-left:8px;font-size:11px}
-@media(max-width:700px){.cg2{grid-template-columns:1fr}.cg2 .tile.full{grid-column:auto}.cg2 .fs2{grid-template-columns:1fr}}
 
 /* bento */
 .cg2{gap:16px}
@@ -413,6 +412,19 @@ th{border-bottom:1px solid #C9C9CF}
 .cg2 .kp,.cg2 .nr{background:#fff;border-color:#E7E7EA}
 .cg2 .tile.full{grid-column:1/3}
 .cg2{align-items:stretch}
+
+/* Below 768px the board keeps its desktop layout and is scaled to fit by fitBoard.js, so it has no small-screen rules */
+.fit-open,.fit-full{display:none}
+@media(max-width:767.98px){
+.fit{width:100%;overflow:hidden}
+.fit,.fit-full{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.fit>[data-fit-inner]{transform-origin:top left}
+.fit-open{display:flex;width:fit-content;margin:14px auto 0}
+.fit-full[open]{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#F4F4F5;color:var(--ink);display:flex;flex-direction:column}
+.fit-bar{flex:none;display:flex;justify-content:flex-end;padding:max(12px,env(safe-area-inset-top)) 16px 12px;background:#fff;border-bottom:1px solid var(--line)}
+.fit-stage{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+.fit-stage>[data-fit-inner]{box-sizing:content-box;padding:16px}
+}
 
 /* tokens table, restored */
 .tk2{font-size:14px}
